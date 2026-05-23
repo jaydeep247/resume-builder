@@ -1,0 +1,47 @@
+services:
+  mongo:
+    image: mongo:latest
+    container_name: resume_builder_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    container_name: resume_builder_backend
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+      - MONGODB_URI=mongodb://mongo:27017/resumebuilder
+      - JWT_SECRET=your_super_secret_key_change_in_production
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    container_name: resume_builder_frontend
+    ports:
+      - "5173:5173"
+      - "8080:8080"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:4001
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mongo_data:

@@ -1,8 +1,9 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const authRoutes = require('./routes/authRoutes');
-const resumeRoutes = require('./routes/resumeRoutes');
+const authRoutes = require('./modules/auth/authRoutes');
+const resumeRoutes = require('./modules/resume/resumeRoutes');
+const templateRoutes = require('./modules/template/templateRoutes');
 const db = require('./config/db');
 
 const app = express();
@@ -11,6 +12,8 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/resume', resumeRoutes);
+app.use('/api/resumes', resumeRoutes);
+app.use('/api/templates', templateRoutes);
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 

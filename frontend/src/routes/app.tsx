@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { AppSidebar } from "@/components/AppSidebar";
 import { AppTopbar } from "@/components/AppTopbar";
 import { getSession } from "@/lib/auth";
@@ -10,15 +11,16 @@ export const Route = createFileRoute("/app")({
 
 function AppLayout() {
   const [ready, setReady] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!getSession()) {
-      window.location.replace("/login");
+      navigate({ to: "/login", replace: true });
       return;
     }
 
     setReady(true);
-  }, []);
+  }, [navigate]);
 
   if (!ready) {
     return (

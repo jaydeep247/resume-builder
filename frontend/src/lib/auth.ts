@@ -1,3 +1,5 @@
+import { apiUrl } from "./api";
+
 export type AuthUser = {
   id: string;
   name: string;
@@ -16,14 +18,9 @@ export type AuthInput = {
 };
 
 const AUTH_STORAGE_KEY = "lumina-auth";
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4001").replace(/\/$/, "");
-
-function authUrl(path: string) {
-  return `${API_BASE_URL}${path}`;
-}
 
 async function requestAuth(path: string, body: AuthInput): Promise<AuthSession> {
-  const response = await fetch(authUrl(path), {
+  const response = await fetch(apiUrl(path), {
     method: "POST",
     headers: {
       "content-type": "application/json",

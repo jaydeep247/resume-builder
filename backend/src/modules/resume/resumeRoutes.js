@@ -1,0 +1,27 @@
+const express = require('express');
+const router = express.Router();
+const {
+	listSections,
+	getSection,
+	updateSection,
+	createDraft,
+	createResume,
+	getDraft,
+	getResume,
+	listDrafts,
+	listResumes,
+	updateDraft,
+	updateResume,
+} = require('./resumeController');
+
+router.get('/', listResumes);
+router.post('/', createResume);
+router.get('/drafts', listDrafts);
+router.get('/draft/:id', getDraft);
+router.put('/draft/:id', updateDraft);
+router.get('/:id', getResume);
+router.put('/:id', updateResume);
+router.get('/section/:section', getSection);
+router.put('/section/:section', updateSection);
+
+module.exports = router;

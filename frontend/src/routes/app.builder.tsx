@@ -1,42 +1,415 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import {
-  User,
-  Briefcase,
-  GraduationCap,
-  Wrench,
-  FolderGit2,
-  Award,
-  Languages,
-  Plus,
-  GripVertical,
-  ChevronDown,
-  Sparkles,
-  Download,
-  ZoomIn,
-  ZoomOut,
-  Palette,
-  ShieldCheck,
+  User, Briefcase, GraduationCap, Wrench, FolderGit2, Award, Languages,
+  Plus, GripVertical, ChevronDown, Sparkles, Download, ZoomIn, ZoomOut,
+  Palette, ShieldCheck, Loader2, Trash2
 } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 export const Route = createFileRoute("/app/builder")({
   head: () => ({ meta: [{ title: "Resume Builder — Lumina" }] }),
   component: BuilderPage,
 });
 
-const sections = [
-  { id: "personal", label: "Personal Info", icon: User, done: true },
-  { id: "summary", label: "Summary", icon: Sparkles, done: true },
-  { id: "experience", label: "Work Experience", icon: Briefcase, done: true, count: 3 },
-  { id: "education", label: "Education", icon: GraduationCap, count: 2 },
-  { id: "skills", label: "Skills", icon: Wrench, count: 14 },
-  { id: "projects", label: "Projects", icon: FolderGit2, count: 4 },
-  { id: "certs", label: "Certifications", icon: Award },
-  { id: "languages", label: "Languages", icon: Languages },
+type Draft = {
+  key?: string;
+  title: string;
+  personalInfo: {
+    fullName: string;
+    jobTitle: string;
+    email: string;
+    phone: string;
+    location: string;
+    website: string;
+  };
+  summary: string;
+  workExperience: WorkExperienceItem[];
+  education: EducationItem[];
+  skills: string[];
+  projects: ProjectItem[];
+  certifications: CertificationItem[];
+  languages: LanguageItem[];
+};
+
+type WorkExperienceItem = {
+  title: string;
+  company: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+};
+
+type EducationItem = {
+  school: string;
+  degree: string;
+  field: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+};
+
+type ProjectItem = {
+  projectName: string;
+  role: string;
+  technologies: string;
+  description: string;
+};
+
+type CertificationItem = {
+  certificationName: string;
+  issuer: string;
+  issueDate: string;
+  credentialId: string;
+};
+
+type LanguageItem = {
+  language: string;
+  proficiency: string;
+};
+
+type SaveStatus = "idle" | "saving" | "saved" | "error";
+
+const SECTIONS_CONFIG = [
+  { id: "personalInfo", label: "Personal Info", icon: User },
+  { id: "summary", label: "Summary", icon: Sparkles },
+  { id: "workExperience", label: "Work Experience", icon: Briefcase, isArray: true, emptyLabel: "No work experience added yet", addLabel: "Add experience item" },
+  { id: "education", label: "Education", icon: GraduationCap, isArray: true, emptyLabel: "Add your education details", addLabel: "Add education item" },
+  { id: "skills", label: "Skills", icon: Wrench, isArray: true, emptyLabel: "Add your skills", addLabel: "Add skill" },
+  { id: "projects", label: "Projects", icon: FolderGit2, isArray: true, emptyLabel: "No projects added yet", addLabel: "Add project" },
+  { id: "certifications", label: "Certifications", icon: Award, isArray: true, emptyLabel: "No certifications added yet", addLabel: "Add certification" },
+  { id: "languages", label: "Languages", icon: Languages, isArray: true, emptyLabel: "No languages added yet", addLabel: "Add language" },
 ];
 
+function createWorkExperienceItem(): WorkExperienceItem {
+  return { title: "", company: "", startDate: "", endDate: "", description: "" };
+}
+
+function createEducationItem(): EducationItem {
+  return { school: "", degree: "", field: "", startDate: "", endDate: "", description: "" };
+}
+
+function createProjectItem(): ProjectItem {
+  return { projectName: "", role: "", technologies: "", description: "" };
+}
+
+function createCertificationItem(): CertificationItem {
+  return { certificationName: "", issuer: "", issueDate: "", credentialId: "" };
+}
+
+function createLanguageItem(): LanguageItem {
+  return { language: "", proficiency: "" };
+}
+
+function createEmptyDraft(): Draft {
+  return {
+    title: "Untitled Resume",
+    personalInfo: {
+      fullName: "",
+      jobTitle: "",
+      email: "",
+      phone: "",
+      location: "",
+      website: "",
+    },
+    summary: "",
+    workExperience: [createWorkExperienceItem()],
+    education: [createEducationItem()],
+    skills: [""],
+    projects: [createProjectItem()],
+    certifications: [createCertificationItem()],
+    languages: [createLanguageItem()],
+  };
+}
+
+function normalizeDraft(input: any): Draft {
+  const source = input?.sections || input || {};
+  const personalInfo = source.personalInfo || source.personal || {};
+
+  return {
+    key: source.key || input?.key,
+    title: source.title || "Untitled Resume",
+    personalInfo: {
+      fullName: personalInfo.fullName || "",
+      jobTitle: personalInfo.jobTitle || personalInfo.title || "",
+      email: personalInfo.email || "",
+      phone: personalInfo.phone || "",
+      location: personalInfo.location || "",
+      website: personalInfo.website || "",
+    },
+    summary: typeof source.summary === "string" ? source.summary : source.summary?.summary || "",
+    workExperience: (Array.isArray(source.workExperience || source.experience) && (source.workExperience || source.experience).length > 0)
+      ? (source.workExperience || source.experience).map((item: any) => ({
+          title: item.title || "",
+          company: item.company || "",
+          startDate: item.startDate || item.start || "",
+          endDate: item.endDate || item.end || "",
+          description: item.description || "",
+        }))
+      : [createWorkExperienceItem()],
+    education: Array.isArray(source.education) && source.education.length > 0
+      ? source.education.map((item: any) => ({
+          school: item.school || "",
+          degree: item.degree || "",
+          field: item.field || "",
+          startDate: item.startDate || item.start || "",
+          endDate: item.endDate || item.end || "",
+          description: item.description || "",
+        }))
+      : [createEducationItem()],
+    skills: Array.isArray(source.skills) ? source.skills.map((item: any) => typeof item === "string" ? item : item.skill || "") : [""],
+    projects: Array.isArray(source.projects) && source.projects.length > 0
+      ? source.projects.map((item: any) => ({
+          projectName: item.projectName || item.name || "",
+          role: item.role || "",
+          technologies: item.technologies || "",
+          description: item.description || "",
+        }))
+      : [createProjectItem()],
+    certifications: Array.isArray(source.certifications) && source.certifications.length > 0
+      ? source.certifications.map((item: any) => ({
+          certificationName: item.certificationName || item.name || "",
+          issuer: item.issuer || "",
+          issueDate: item.issueDate || item.year || "",
+          credentialId: item.credentialId || "",
+        }))
+      : [createCertificationItem()],
+    languages: Array.isArray(source.languages) && source.languages.length > 0
+      ? source.languages.map((item: any) => ({
+          language: typeof item === "string" ? item : item.language || "",
+          proficiency: typeof item === "string" ? "" : item.proficiency || "",
+        }))
+      : [createLanguageItem()],
+  };
+}
+
+function buildSavePayload(draft: Draft) {
+  return {
+    title: draft.title,
+    personalInfo: draft.personalInfo,
+    summary: draft.summary,
+    workExperience: draft.workExperience,
+    education: draft.education,
+    skills: draft.skills.filter(Boolean),
+    projects: draft.projects,
+    certifications: draft.certifications,
+    languages: draft.languages,
+  };
+}
+
+function createArrayItem(section: keyof Draft) {
+  switch (section) {
+    case "workExperience":
+      return createWorkExperienceItem();
+    case "education":
+      return createEducationItem();
+    case "skills":
+      return "";
+    case "projects":
+      return createProjectItem();
+    case "certifications":
+      return createCertificationItem();
+    case "languages":
+      return createLanguageItem();
+    default:
+      return {};
+  }
+}
+
+function getResumeName(draft: Draft) {
+  return draft.personalInfo.fullName || draft.title || "Untitled Resume";
+}
+
+function getResumeRole(draft: Draft) {
+  return draft.personalInfo.jobTitle || "Resume draft";
+}
+
+function previewHasContent(draft: Draft) {
+  return Boolean(
+    draft.personalInfo.fullName ||
+      draft.personalInfo.jobTitle ||
+      draft.summary ||
+      draft.workExperience.some((item) => item.title || item.company || item.description) ||
+      draft.education.some((item) => item.school || item.degree || item.description) ||
+      draft.skills.some(Boolean) ||
+      draft.projects.some((item) => item.projectName || item.description) ||
+      draft.certifications.some((item) => item.certificationName || item.issuer) ||
+      draft.languages.some((item) => item.language || item.proficiency)
+  );
+}
+
 function BuilderPage() {
-  const [active, setActive] = useState("experience");
+  const navigate = useNavigate();
+  const search: any = Route.useSearch();
+  const draftId = search?.id as string | undefined;
+  const mode = search?.mode === "edit" ? "edit" : "create";
+
+  const [active, setActive] = useState("personalInfo");
+  const [draft, setDraft] = useState<Draft>(createEmptyDraft());
+  const [resumeId, setResumeId] = useState<string | undefined>(draftId);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const loadDraft = async () => {
+      if (!draftId) {
+        setDraft(createEmptyDraft());
+        return;
+      }
+
+      try {
+        const res = await fetch(apiUrl(`/api/resumes/${draftId}`));
+        if (res.ok) {
+          const data = await res.json();
+          setDraft(normalizeDraft(data));
+          setResumeId(data.id || data.resumeId || data.key || draftId);
+        } else {
+          setDraft(createEmptyDraft());
+        }
+      } catch (error) {
+        console.error("Failed to fetch draft", error);
+        setDraft(createEmptyDraft());
+      }
+    };
+    loadDraft();
+  }, [draftId]);
+
+  const activeSectionConfig = SECTIONS_CONFIG.find(s => s.id === active)!;
+  const sectionData = draft[active as keyof Draft];
+
+  const effectiveResumeId = resumeId || draftId;
+
+  const handleSaveDraft = async () => {
+    setSaveStatus("saving");
+    setSaveError(null);
+
+    try {
+      const payload = buildSavePayload(draft);
+
+      if (!effectiveResumeId) {
+        const createResponse = await fetch(apiUrl("/api/resumes"), {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!createResponse.ok) {
+          throw new Error("Failed to create a draft");
+        }
+
+        const created = await createResponse.json();
+        const createdId = created.id || created.resumeId || created.key;
+        setResumeId(createdId);
+        setDraft(normalizeDraft(created));
+        setSaveStatus("saved");
+        navigate({ to: "/app/builder", search: { id: createdId, mode: "edit" } });
+        return;
+      }
+
+      const response = await fetch(apiUrl(`/api/resumes/${effectiveResumeId}`), {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to save draft");
+      }
+
+      const updated = await response.json().catch(() => null);
+      if (updated) {
+        setDraft(normalizeDraft(updated));
+      }
+      setSaveStatus("saved");
+      if (mode === "create") {
+        navigate({ to: "/app/builder", search: { id: effectiveResumeId, mode: "edit" } });
+      }
+    } catch (error) {
+      console.error(error);
+      setSaveStatus("error");
+      setSaveError(error instanceof Error ? error.message : "Unable to save draft");
+    }
+  };
+
+  const handleAddItem = () => {
+    if (!activeSectionConfig.isArray) return;
+    setDraft((prev) => ({
+      ...prev,
+      [active]: [...(prev[active as keyof Draft] as any[]), createArrayItem(active as keyof Draft)],
+    }));
+  };
+
+  const updatePersonalInfo = (field: string, value: string) => {
+    setDraft((prev) => prev ? ({
+      ...prev,
+      personalInfo: {
+        ...prev.personalInfo,
+        [field]: value,
+      },
+    }) : prev);
+  };
+
+  const updateSummary = (value: string) => {
+    setDraft((prev) => prev ? ({ ...prev, summary: value }) : prev);
+  };
+
+  const updateArrayItem = (section: keyof Draft, index: number, patch: Record<string, string>) => {
+    setDraft((prev: any) => {
+      if (!prev) return prev;
+
+      const nextItems = [...prev[section]];
+      nextItems[index] = { ...nextItems[index], ...patch };
+      return { ...prev, [section]: nextItems };
+    });
+  };
+
+  const updateSkillItem = (index: number, value: string) => {
+    setDraft((prev: any) => {
+      if (!prev) return prev;
+
+      const nextItems = [...(prev.skills || [])];
+      nextItems[index] = value;
+      return { ...prev, skills: nextItems };
+    });
+  };
+
+  const removeArrayItem = (section: keyof Draft, index: number) => {
+    setDraft((prev: any) => {
+      if (!prev) return prev;
+
+      const nextItems = prev[section].filter((_: unknown, itemIndex: number) => itemIndex !== index);
+
+      return {
+        ...prev,
+        [section]: nextItems.length > 0 ? nextItems : [createArrayItem(section)],
+      };
+    });
+  };
+
+  const saveStatusLabel =
+    saveStatus === "saving"
+      ? "Saving..."
+      : saveStatus === "saved"
+        ? "Saved Successfully"
+        : saveStatus === "error"
+          ? "Failed To Save"
+          : mode === "create"
+            ? "Draft"
+            : "Ready";
+
+  const saveStatusTone =
+    saveStatus === "saving"
+      ? "text-amber-600 bg-amber-50 border-amber-200"
+      : saveStatus === "saved"
+        ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+        : saveStatus === "error"
+          ? "text-red-700 bg-red-50 border-red-200"
+          : "text-muted-foreground bg-muted border-border";
+
+  const preview = draft;
 
   return (
     <div className="flex h-[calc(100vh-4rem)] overflow-hidden">
@@ -46,21 +419,19 @@ function BuilderPage() {
           <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
             Editor Sections
           </h3>
-          <button className="size-6 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground">
-            <Plus className="size-3.5" />
-          </button>
         </div>
         <div className="space-y-1.5">
-          {sections.map((s) => {
+          {SECTIONS_CONFIG.map((s) => {
             const isActive = active === s.id;
+            const data = draft[s.id as keyof Draft];
+            const hasData = s.isArray ? (data as any[]).length > 0 : Object.keys(data || {}).length > 0 || (typeof data === 'string' && data.length > 0);
+            
             return (
               <button
                 key={s.id}
                 onClick={() => setActive(s.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all group ${
-                  isActive
-                    ? "bg-primary/10 ring-1 ring-primary/20"
-                    : "hover:bg-muted"
+                  isActive ? "bg-primary/10 ring-1 ring-primary/20" : "hover:bg-muted"
                 }`}
               >
                 <GripVertical className="size-3.5 text-muted-foreground/40 group-hover:text-muted-foreground" />
@@ -68,104 +439,166 @@ function BuilderPage() {
                 <span className={`flex-1 text-sm font-medium ${isActive ? "text-primary" : ""}`}>
                   {s.label}
                 </span>
-                {s.count && (
+                {s.isArray && (data as any[]).length > 0 && (
                   <span className="text-[10px] font-mono text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
-                    {s.count}
+                    {(data as any[]).length}
                   </span>
                 )}
-                {s.done && !s.count && (
+                {hasData && !s.isArray && (
                   <span className="size-1.5 rounded-full bg-emerald-500" />
                 )}
               </button>
             );
           })}
         </div>
-
-        <div className="mt-6 p-4 rounded-xl bg-muted/50 border border-border">
-          <div className="flex items-center gap-2 mb-2">
-            <ShieldCheck className="size-4 text-primary" />
-            <span className="text-xs font-bold">ATS Score</span>
-          </div>
-          <div className="flex items-baseline gap-1">
-            <span className="text-3xl font-extrabold text-primary">94</span>
-            <span className="text-sm text-muted-foreground">/100</span>
-          </div>
-          <div className="h-1.5 mt-2 rounded-full bg-background overflow-hidden">
-            <div className="h-full w-[94%] bg-gradient-brand" />
-          </div>
-          <p className="text-[11px] text-muted-foreground mt-2">Excellent. 2 minor suggestions.</p>
-        </div>
       </aside>
 
       {/* Editor */}
-      <section className="flex-1 min-w-0 overflow-y-auto bg-muted/30">
-        <div className="max-w-2xl mx-auto p-8 lg:p-12 space-y-6">
+      <section className="flex-1 min-w-0 overflow-y-auto bg-muted/30 p-8 lg:p-12">
+        <div className="max-w-2xl mx-auto space-y-6">
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-primary">Editing</p>
-              <h1 className="text-2xl font-extrabold tracking-tight mt-1">Work Experience</h1>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-primary">{mode === "edit" ? "Editing" : "Creating"}</p>
+              <h1 className="text-2xl font-extrabold tracking-tight mt-1">{activeSectionConfig.label}</h1>
             </div>
-            <button className="text-xs font-semibold text-primary inline-flex items-center gap-1">
-              <Plus className="size-3.5" /> Add item
-            </button>
-          </div>
-
-          {/* Card 1 */}
-          <div className="bg-card border border-border rounded-2xl shadow-soft overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border">
-              <div className="flex items-center gap-3">
-                <GripVertical className="size-4 text-muted-foreground/40 cursor-grab" />
-                <div>
-                  <p className="text-sm font-bold">Senior Product Designer</p>
-                  <p className="text-xs text-muted-foreground">Metasphere Digital · 2021 — Present</p>
-                </div>
-              </div>
-              <ChevronDown className="size-4 text-muted-foreground" />
-            </div>
-            <div className="p-6 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <Field label="Title" value="Senior Product Designer" />
-                <Field label="Company" value="Metasphere Digital" />
-                <Field label="Start" value="Jan 2021" />
-                <Field label="End" value="Present" />
-              </div>
-              <div>
-                <div className="flex justify-between items-end mb-2">
-                  <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                    Description
-                  </label>
-                  <button className="inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-primary/10 hover:bg-primary/15 px-2 py-1 rounded-md transition-colors">
-                    <Sparkles className="size-3" /> AI Improve
-                  </button>
-                </div>
-                <textarea
-                  rows={4}
-                  defaultValue="Led the design system migration for 40+ engineering teams, increasing shipping velocity by 30% and reducing visual debt across 12 product surfaces."
-                  className="w-full rounded-xl bg-muted/50 border border-border px-4 py-3 text-sm leading-relaxed resize-none focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
-                />
-              </div>
+            <div className="flex items-center gap-2">
+              <span className={`hidden sm:inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-semibold ${saveStatusTone}`}>
+                {saveStatusLabel}
+              </span>
+              {activeSectionConfig.isArray && (
+                <button onClick={handleAddItem} className="text-xs font-semibold text-primary inline-flex items-center gap-1 hover:bg-primary/10 px-2 py-1.5 rounded-md transition-colors">
+                  <Plus className="size-3.5" /> Add item
+                </button>
+              )}
+              <button onClick={handleSaveDraft} disabled={saveStatus === "saving"} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-glow hover:bg-primary-dark disabled:opacity-70 transition-all">
+                {saveStatus === "saving" ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
+                {mode === "create" ? (saveStatus === "saving" ? "Saving Draft" : "Save Draft") : (saveStatus === "saving" ? "Saving Changes" : "Save Changes")}
+              </button>
             </div>
           </div>
 
-          {/* Card 2 collapsed */}
-          <div className="bg-card border border-border rounded-2xl shadow-soft">
-            <div className="flex items-center justify-between px-6 py-4">
-              <div className="flex items-center gap-3">
-                <GripVertical className="size-4 text-muted-foreground/40 cursor-grab" />
-                <div>
-                  <p className="text-sm font-bold">Visual Designer</p>
-                  <p className="text-xs text-muted-foreground">Hyperline · 2018 — 2021</p>
-                </div>
-              </div>
-              <ChevronDown className="size-4 text-muted-foreground rotate-[-90deg]" />
+          {saveError && (
+            <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {saveError}
             </div>
-          </div>
+          )}
 
-          {/* Empty add */}
-          <button className="w-full rounded-2xl border-2 border-dashed border-border bg-card/30 py-8 text-sm font-medium text-muted-foreground hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all">
-            + Add experience item
-            <span className="block text-[10px] mt-1 text-muted-foreground/60">Drag & drop to reorder</span>
-          </button>
+          {activeSectionConfig.isArray ? (
+               <div className="space-y-4">
+                 {(sectionData as any[]).map((item, idx) => (
+                    <div key={idx} className="bg-card border border-border rounded-2xl shadow-soft overflow-hidden">
+                      <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-muted/10">
+                        <div className="flex items-center gap-3">
+                          <GripVertical className="size-4 text-muted-foreground/40 cursor-grab" />
+                          <p className="text-sm font-bold">Item {idx + 1}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button onClick={() => removeArrayItem(active as keyof Draft, idx)} className="text-muted-foreground hover:text-destructive p-1 rounded-md transition-colors">
+                            <Trash2 className="size-4" />
+                          </button>
+                          <ChevronDown className="size-4 text-muted-foreground" />
+                        </div>
+                      </div>
+                      <div className="p-6">
+                        {active === "workExperience" && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <Field label="Job Title" placeholder="Product Designer" value={(item as WorkExperienceItem).title} onChange={(value) => updateArrayItem(active, idx, { title: value })} />
+                            <Field label="Company" placeholder="Acme Inc" value={(item as WorkExperienceItem).company} onChange={(value) => updateArrayItem(active, idx, { company: value })} />
+                            <Field label="Start Date" placeholder="Jan 2022" value={(item as WorkExperienceItem).startDate} onChange={(value) => updateArrayItem(active, idx, { startDate: value })} />
+                            <Field label="End Date" placeholder="Present" value={(item as WorkExperienceItem).endDate} onChange={(value) => updateArrayItem(active, idx, { endDate: value })} />
+                            <div className="md:col-span-2">
+                              <TextareaField label="Description" placeholder="Describe what you accomplished in this role..." value={(item as WorkExperienceItem).description} onChange={(value) => updateArrayItem(active, idx, { description: value })} rows={4} />
+                            </div>
+                          </div>
+                        )}
+
+                        {active === "education" && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <Field label="School" placeholder="University of Design" value={(item as EducationItem).school} onChange={(value) => updateArrayItem(active, idx, { school: value })} />
+                            <Field label="Degree" placeholder="B.Des. Interaction Design" value={(item as EducationItem).degree} onChange={(value) => updateArrayItem(active, idx, { degree: value })} />
+                            <Field label="Field of Study" placeholder="Visual Communication" value={(item as EducationItem).field} onChange={(value) => updateArrayItem(active, idx, { field: value })} />
+                            <Field label="Start Date" placeholder="2019" value={(item as EducationItem).startDate} onChange={(value) => updateArrayItem(active, idx, { startDate: value })} />
+                            <Field label="End Date" placeholder="2023" value={(item as EducationItem).endDate} onChange={(value) => updateArrayItem(active, idx, { endDate: value })} />
+                            <div className="md:col-span-2">
+                              <TextareaField label="Description" placeholder="Describe achievements, focus, honors, or thesis..." value={(item as EducationItem).description} onChange={(value) => updateArrayItem(active, idx, { description: value })} rows={4} />
+                            </div>
+                          </div>
+                        )}
+
+                        {active === "skills" && (
+                          <Field
+                            label="Skill"
+                            placeholder="e.g. React"
+                            value={typeof item === "string" ? item : ""}
+                            onChange={(value) => updateSkillItem(idx, value)}
+                          />
+                        )}
+
+                        {active === "projects" && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <Field label="Project Name" placeholder="Design System Redesign" value={(item as ProjectItem).projectName} onChange={(value) => updateArrayItem(active, idx, { projectName: value })} />
+                            <Field label="Role" placeholder="Lead Designer" value={(item as ProjectItem).role} onChange={(value) => updateArrayItem(active, idx, { role: value })} />
+                            <Field label="Technologies" placeholder="React, Figma, Tailwind" value={(item as ProjectItem).technologies} onChange={(value) => updateArrayItem(active, idx, { technologies: value })} />
+                            <div className="md:col-span-2">
+                              <TextareaField label="Description" placeholder="Summarize the project impact..." value={(item as ProjectItem).description} onChange={(value) => updateArrayItem(active, idx, { description: value })} rows={4} />
+                            </div>
+                          </div>
+                        )}
+
+                        {active === "certifications" && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <Field label="Certification Name" placeholder="Google UX Design Certificate" value={(item as CertificationItem).certificationName} onChange={(value) => updateArrayItem(active, idx, { certificationName: value })} />
+                            <Field label="Issuer" placeholder="Google" value={(item as CertificationItem).issuer} onChange={(value) => updateArrayItem(active, idx, { issuer: value })} />
+                            <Field label="Issue Date" placeholder="2024" value={(item as CertificationItem).issueDate} onChange={(value) => updateArrayItem(active, idx, { issueDate: value })} />
+                            <Field label="Credential ID" placeholder="1234-ABCD" value={(item as CertificationItem).credentialId} onChange={(value) => updateArrayItem(active, idx, { credentialId: value })} />
+                          </div>
+                        )}
+
+                        {active === "languages" && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <Field label="Language" placeholder="English" value={(item as LanguageItem).language} onChange={(value) => updateArrayItem(active, idx, { language: value })} />
+                            <Field label="Proficiency" placeholder="Native / Fluent / Intermediate" value={(item as LanguageItem).proficiency} onChange={(value) => updateArrayItem(active, idx, { proficiency: value })} />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                 ))}
+                 <button onClick={handleAddItem} className="w-full rounded-2xl border-2 border-dashed border-border bg-card/30 py-8 text-sm font-medium text-muted-foreground hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all">
+                    + Add another {activeSectionConfig.label.toLowerCase()}
+                 </button>
+               </div>
+          ) : (
+             <div className="bg-card border border-border rounded-2xl shadow-soft p-6">
+                {active === "personalInfo" ? (
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     <Field label="Full Name" placeholder="e.g. John Doe" value={draft.personalInfo?.fullName || ""} onChange={(value) => updatePersonalInfo("fullName", value)} />
+                     <Field label="Job Title" placeholder="e.g. Software Engineer" value={draft.personalInfo?.jobTitle || ""} onChange={(value) => updatePersonalInfo("jobTitle", value)} />
+                     <Field label="Email" placeholder="e.g. john@example.com" value={draft.personalInfo?.email || ""} onChange={(value) => updatePersonalInfo("email", value)} />
+                     <Field label="Phone" placeholder="e.g. +1 555 123 4567" value={draft.personalInfo?.phone || ""} onChange={(value) => updatePersonalInfo("phone", value)} />
+                     <Field label="Location" placeholder="e.g. New York, NY" value={draft.personalInfo?.location || ""} onChange={(value) => updatePersonalInfo("location", value)} />
+                     <Field label="Website / Link" placeholder="e.g. linkedin.com/in/johndoe" value={draft.personalInfo?.website || ""} onChange={(value) => updatePersonalInfo("website", value)} />
+                   </div>
+                ) : active === "summary" ? (
+                   <div>
+                     <div className="flex justify-between items-end mb-2">
+                       <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Professional Summary</label>
+                       <button className="inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-primary/10 hover:bg-primary/15 px-2 py-1 rounded-md transition-colors">
+                         <Sparkles className="size-3" /> Auto-generate
+                       </button>
+                     </div>
+                     <textarea
+                       placeholder="Write a brief summary of your professional background..."
+                       value={draft.summary || ""}
+                       onChange={(event) => updateSummary(event.target.value)}
+                       className="w-full rounded-xl bg-muted/50 border border-border px-4 py-3 text-sm leading-relaxed resize-none focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+                       rows={6}
+                     />
+                   </div>
+                ) : (
+                   <p className="text-sm text-muted-foreground">Start filling out your {activeSectionConfig.label.toLowerCase()} here.</p>
+                )}
+             </div>
+          )}
         </div>
       </section>
 
@@ -185,47 +618,121 @@ function BuilderPage() {
         </div>
 
         <div className="flex-1 overflow-y-auto p-6 flex justify-center">
-          <div className="w-full aspect-[1/1.414] bg-white text-slate-900 shadow-elevated rounded-sm p-8">
-            <div className="border-b-2 border-slate-900 pb-4 mb-6">
-              <h2 className="text-xl font-extrabold tracking-tight">Jordan Alexander</h2>
-              <p className="text-[10px] uppercase tracking-widest text-slate-500 mt-1 font-mono">
-                London · jordan@email.com · linkedin.com/in/jordan
-              </p>
-            </div>
-            <section className="mb-5">
-              <h3 className="text-[9px] font-bold uppercase tracking-[0.2em] mb-2">Summary</h3>
-              <p className="text-[10px] leading-relaxed text-slate-700">
-                Senior designer with 8+ years building enterprise SaaS. Specialized in design systems and accessibility.
-              </p>
-            </section>
-            <section className="mb-5">
-              <h3 className="text-[9px] font-bold uppercase tracking-[0.2em] mb-3">Experience</h3>
-              <div className="mb-3">
-                <div className="flex justify-between">
-                  <span className="text-[11px] font-bold">Senior Product Designer</span>
-                  <span className="text-[9px] text-slate-500 italic">2021 — Present</span>
+          <div className="w-full aspect-[1/1.414] bg-white text-slate-900 shadow-elevated rounded-sm p-8 overflow-hidden">
+            {previewHasContent(preview) ? (
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-2xl font-extrabold text-slate-900">{getResumeName(preview)}</h2>
+                  <p className="text-sm text-slate-600">{getResumeRole(preview)}</p>
+                  <p className="mt-2 text-xs text-slate-500">
+                    {[preview.personalInfo.email, preview.personalInfo.phone, preview.personalInfo.location, preview.personalInfo.website]
+                      .filter(Boolean)
+                      .join(" • ")}
+                  </p>
                 </div>
-                <p className="text-[10px] text-slate-500">Metasphere Digital</p>
-                <p className="text-[10px] text-slate-700 leading-snug mt-1">
-                  Led design system migration for 40+ teams. Increased velocity 30%.
-                </p>
+
+                {preview.summary && (
+                  <section>
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Summary</h3>
+                    <p className="text-sm leading-6 text-slate-700">{preview.summary}</p>
+                  </section>
+                )}
+
+                {preview.workExperience.length > 0 && (
+                  <section>
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Work Experience</h3>
+                    <div className="space-y-3">
+                      {preview.workExperience.filter((item) => item.title || item.company || item.description).slice(0, 2).map((item, index) => (
+                        <div key={index}>
+                          <div className="flex items-center justify-between gap-3">
+                            <p className="text-sm font-semibold text-slate-900">{item.title || "Untitled role"}</p>
+                            <p className="text-[11px] text-slate-500">{item.startDate || ""} {item.endDate ? `- ${item.endDate}` : ""}</p>
+                          </div>
+                          <p className="text-xs text-slate-600">{item.company || ""}</p>
+                          <p className="text-xs text-slate-600 mt-1 line-clamp-2">{item.description || ""}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {preview.education.length > 0 && (
+                  <section>
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Education</h3>
+                    <div className="space-y-2 text-sm text-slate-700">
+                      {preview.education.filter((item) => item.school || item.degree || item.description).slice(0, 2).map((item, index) => (
+                        <div key={index}>
+                          <p className="font-semibold text-slate-900">{item.school || "Education item"}</p>
+                          <p className="text-xs text-slate-600">{[item.degree, item.field].filter(Boolean).join(" • ")}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {preview.skills.some(Boolean) && (
+                  <section>
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Skills</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {preview.skills.filter(Boolean).slice(0, 8).map((skill, index) => (
+                        <span key={index} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {preview.projects.length > 0 && (
+                  <section>
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Projects</h3>
+                    <div className="space-y-2 text-sm text-slate-700">
+                      {preview.projects.filter((item) => item.projectName || item.description).slice(0, 2).map((item, index) => (
+                        <div key={index}>
+                          <p className="font-semibold text-slate-900">{item.projectName || "Project"}</p>
+                          <p className="text-xs text-slate-600">{[item.role, item.technologies].filter(Boolean).join(" • ")}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {preview.certifications.length > 0 && (
+                  <section>
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Certifications</h3>
+                    <div className="space-y-2 text-sm text-slate-700">
+                      {preview.certifications.filter((item) => item.certificationName || item.issuer).slice(0, 2).map((item, index) => (
+                        <p key={index} className="text-xs text-slate-700">
+                          <span className="font-semibold text-slate-900">{item.certificationName || "Certification"}</span>
+                          {item.issuer ? ` · ${item.issuer}` : ""}
+                        </p>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {preview.languages.some((item) => item.language || item.proficiency) && (
+                  <section>
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Languages</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {preview.languages.filter((item) => item.language || item.proficiency).slice(0, 4).map((item, index) => (
+                        <span key={index} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                          {item.language}{item.proficiency ? ` · ${item.proficiency}` : ""}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
+                )}
               </div>
-              <div>
-                <div className="flex justify-between">
-                  <span className="text-[11px] font-bold">Visual Designer</span>
-                  <span className="text-[9px] text-slate-500 italic">2018 — 2021</span>
+            ) : (
+              <div className="h-full flex items-center justify-center text-slate-400">
+                <div className="text-center">
+                  <FileText className="size-12 text-slate-200 mx-auto mb-3" />
+                  <p className="text-sm font-medium">Draft Preview</p>
+                  <p className="text-xs text-slate-300 mt-1">Start editing sections to see live updates.</p>
                 </div>
-                <p className="text-[10px] text-slate-500">Hyperline</p>
               </div>
-            </section>
-            <section>
-              <h3 className="text-[9px] font-bold uppercase tracking-[0.2em] mb-2">Skills</h3>
-              <div className="flex flex-wrap gap-1">
-                {["Figma", "Design Systems", "React", "Tailwind", "Accessibility", "Prototyping"].map((s) => (
-                  <span key={s} className="text-[9px] bg-slate-100 px-1.5 py-0.5 rounded">{s}</span>
-                ))}
-              </div>
-            </section>
+            )}
           </div>
         </div>
 
@@ -235,29 +742,58 @@ function BuilderPage() {
           </button>
         </div>
       </aside>
-
-      {/* Floating AI assistant */}
-      <div className="fixed bottom-6 right-6 z-40 hidden lg:block">
-        <button className="group h-12 rounded-full bg-foreground text-background shadow-elevated px-4 inline-flex items-center gap-2.5 hover:scale-105 transition-transform">
-          <span className="relative flex size-2.5">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping" />
-            <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
-          </span>
-          <span className="text-xs font-semibold">Ask AI assistant</span>
-        </button>
-      </div>
     </div>
   );
 }
 
-function Field({ label, value }: { label: string; value: string }) {
+function Field({ label, placeholder, value, onChange }: { label: string; placeholder: string; value: string; onChange: (value: string) => void }) {
   return (
     <div>
       <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{label}</label>
       <input
-        defaultValue={value}
-        className="mt-1.5 w-full rounded-lg bg-muted/50 border border-border px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+        placeholder={placeholder}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="mt-1.5 w-full rounded-lg bg-muted/50 border border-border px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-muted-foreground/50"
       />
     </div>
+  );
+}
+
+function TextareaField({ label, placeholder, value, onChange, rows = 4 }: { label: string; placeholder: string; value: string; onChange: (value: string) => void; rows?: number }) {
+  return (
+    <div>
+      <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{label}</label>
+      <textarea
+        placeholder={placeholder}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        rows={rows}
+        className="mt-1.5 w-full rounded-lg bg-muted/50 border border-border px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-muted-foreground/50 resize-none"
+      />
+    </div>
+  );
+}
+
+function FileText(props: any) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M10 9H8" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
+    </svg>
   );
 }
