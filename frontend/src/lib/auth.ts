@@ -20,13 +20,19 @@ export type AuthInput = {
 const AUTH_STORAGE_KEY = "lumina-auth";
 
 async function requestAuth(path: string, body: AuthInput): Promise<AuthSession> {
-  const response = await fetch(apiUrl(path), {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-    },
-    body: JSON.stringify(body),
-  });
+  let response: Response;
+
+  try {
+    response = await fetch(apiUrl(path), {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("Unable to reach the backend. Make sure the API is running on the configured port.");
+  }
 
   const payload = (await response.json().catch(() => null)) as
     | { user?: AuthUser; token?: string; error?: string }

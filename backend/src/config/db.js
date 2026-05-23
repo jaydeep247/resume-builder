@@ -1,17 +1,19 @@
 const mongoose = require('mongoose');
+const logger = require('../lib/logger');
+const { env } = require('./env');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/resume-builder';
+const MONGODB_URI = env.MONGODB_URI;
 
 async function connect() {
   try {
     await mongoose.connect(MONGODB_URI, {
       // useNewUrlParser/useUnifiedTopology not required in mongoose >=6
     });
-    // eslint-disable-next-line no-console
-    console.log('Connected to MongoDB');
+    logger.info('Connected to MongoDB', { uri: MONGODB_URI.replace(/:\/\/[^@]*@/, '://***:***@') });
   } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error('MongoDB connection error:', err);
+    logger.error('MongoDB connection error', {
+      message: err.message,
+    });
     process.exit(1);
   }
 }

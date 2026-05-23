@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Plus, MoreHorizontal, FileText, Download, Copy } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { apiUrl } from "@/lib/api";
+import { error as logError } from "@/lib/logger";
 import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/app/resumes")({
@@ -48,7 +49,9 @@ function ResumesPage() {
       const id = draft.id || draft.resumeId || draft.key;
       navigate({ to: "/app/builder", search: { id, mode: "create" } });
     } catch (error) {
-      console.error("Failed to create draft:", error);
+      logError("Failed to create draft", {
+        message: error instanceof Error ? error.message : String(error),
+      });
     }
   };
 
@@ -64,7 +67,9 @@ function ResumesPage() {
         const payload = await response.json();
         setDrafts(Array.isArray(payload?.resumes) ? payload.resumes : Array.isArray(payload?.drafts) ? payload.drafts : []);
       } catch (error) {
-        console.error("Failed to load drafts:", error);
+        logError("Failed to load drafts", {
+          message: error instanceof Error ? error.message : String(error),
+        });
       }
     };
 

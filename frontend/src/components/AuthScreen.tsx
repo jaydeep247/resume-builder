@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/Logo";
+import { apiUrl } from "@/lib/api";
 import { getSession, loginUser, registerUser, saveSession, type AuthSession } from "@/lib/auth";
 
 type AuthMode = "login" | "register";
@@ -26,6 +27,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [backendReady, setBackendReady] = useState<boolean | null>(null);
 
   const isLogin = mode === "login";
   const title = isLogin ? "Welcome back" : "Create your account";
@@ -38,6 +40,29 @@ export function AuthScreen({ mode }: AuthScreenProps) {
       navigate({ to: "/app/dashboard", replace: true });
     }
   }, [navigate]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function checkBackend() {
+      try {
+        const response = await fetch(apiUrl("/api/health"));
+        if (!cancelled) {
+          setBackendReady(response.ok);
+        }
+      } catch {
+        if (!cancelled) {
+          setBackendReady(false);
+        }
+      }
+    }
+
+    checkBackend();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const actionLabel = useMemo(() => {
     return isLogin ? "Sign in" : "Create account";
@@ -116,6 +141,12 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                 <h2 className="text-3xl font-extrabold tracking-[-0.04em]">{title}</h2>
                 <p className="text-sm leading-6 text-muted-foreground">{description}</p>
               </div>
+
+              {backendReady === false && (
+                <div className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
+                  Backend not reachable. Start the API server and make sure <span className="font-semibold">VITE_API_BASE_URL</span> points to the correct backend URL.
+                </div>
+              )}
 
               <form className="space-y-4" onSubmit={handleSubmit}>
                 {!isLogin && (

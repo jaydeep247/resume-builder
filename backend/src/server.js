@@ -5,23 +5,65 @@ const authRoutes = require('./modules/auth/authRoutes');
 const resumeRoutes = require('./modules/resume/resumeRoutes');
 const templateRoutes = require('./modules/template/templateRoutes');
 const db = require('./config/db');
+const logger = require('./lib/logger');
+const { env } = require('./config/env');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(logger.request);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/resume', resumeRoutes);
 app.use('/api/resumes', resumeRoutes);
 app.use('/api/templates', templateRoutes);
 
-app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'backend',
+    uptimeSeconds: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
+});
 
-const PORT = process.env.PORT || 4001;
+app.use((err, req, res, next) => {
+  logger.error('Unhandled request error', {
+    method: req.method,
+    url: req.originalUrl,
+    message: err.message,
+  });
+  res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
+});
+
+const PORT = env.PORT;
 
 db.connect().then(() => {
   app.listen(PORT, () => {
-    // eslint-disable-next-line no-console
-    console.log(`Auth service listening on http://localhost:${PORT}`);
+    logger.banner([
+      'NPY BACKEND STARTING - Resume API',
+      `Port: ${PORT}`,
+      `MongoDB: ${env.MONGODB_URI ? 'configured' : 'default local URI'}`,
+      `Environment: ${env.NODE_ENV}`,
+      `Service: ${env.SERVICE_NAME}`,
+    ]);
+    logger.info(`Backend listening on http://localhost:${PORT}`);
+    logger.info('Environment ready', {
+      nodeEnv: env.NODE_ENV,
+      port: PORT,
+    });
   });
+});
+
+process.on('unhandledRejection', (reason) => {
+  logger.error('Unhandled promise rejection', {
+    reason: reason instanceof Error ? reason.message : String(reason),
+  });
+});
+
+process.on('uncaughtException', (err) => {
+  logger.error('Uncaught exception', {
+    message: err.message,
+  });
+  process.exit(1);
 });

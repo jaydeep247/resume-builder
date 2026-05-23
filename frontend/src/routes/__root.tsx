@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { error as logError } from "@/lib/logger";
 
 function NotFoundComponent() {
   return (
@@ -33,7 +34,9 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
+  logError("Route error boundary", {
+    message: error.message,
+  });
   const router = useRouter();
 
   return (

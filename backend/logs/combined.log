@@ -1,0 +1,20 @@
+{"level":"info","message":"Connected to MongoDB","service":"npy-backend","timestamp":"2026-05-23 04:57:58","uri":"mongodb://mongo:27017/resumebuilder"}
+{"level":"info","message":"====================================================================================","service":"npy-backend","timestamp":"2026-05-23 04:57:58"}
+{"level":"info","message":"NPY BACKEND STARTING - Resume API","service":"npy-backend","timestamp":"2026-05-23 04:57:58"}
+{"level":"info","message":"Port: 4001","service":"npy-backend","timestamp":"2026-05-23 04:57:58"}
+{"level":"info","message":"MongoDB: configured","service":"npy-backend","timestamp":"2026-05-23 04:57:58"}
+{"level":"info","message":"Environment: development","service":"npy-backend","timestamp":"2026-05-23 04:57:58"}
+{"level":"info","message":"Service: npy-backend","service":"npy-backend","timestamp":"2026-05-23 04:57:58"}
+{"level":"info","message":"====================================================================================","service":"npy-backend","timestamp":"2026-05-23 04:57:58"}
+{"level":"info","message":"Backend listening on http://localhost:4001","service":"npy-backend","timestamp":"2026-05-23 04:57:58"}
+{"level":"info","message":"Environment ready","nodeEnv":"development","port":"4001","service":"npy-backend","timestamp":"2026-05-23 04:57:58"}
+{"level":"info","message":"Connected to MongoDB","service":"npy-backend","timestamp":"2026-05-23 05:00:13","uri":"mongodb://mongo:27017/resumebuilder"}
+{"level":"info","message":"====================================================================================","service":"npy-backend","timestamp":"2026-05-23 05:00:13"}
+{"level":"info","message":"NPY BACKEND STARTING - Resume API","service":"npy-backend","timestamp":"2026-05-23 05:00:13"}
+{"level":"info","message":"Port: 4001","service":"npy-backend","timestamp":"2026-05-23 05:00:13"}
+{"level":"info","message":"MongoDB: configured","service":"npy-backend","timestamp":"2026-05-23 05:00:13"}
+{"level":"info","message":"Environment: development","service":"npy-backend","timestamp":"2026-05-23 05:00:13"}
+{"level":"info","message":"Service: npy-backend","service":"npy-backend","timestamp":"2026-05-23 05:00:13"}
+{"level":"info","message":"====================================================================================","service":"npy-backend","timestamp":"2026-05-23 05:00:13"}
+{"level":"info","message":"Backend listening on http://localhost:4001","service":"npy-backend","timestamp":"2026-05-23 05:00:13"}
+{"level":"info","message":"Environment ready","nodeEnv":"development","port":"4001","service":"npy-backend","timestamp":"2026-05-23 05:00:13"}

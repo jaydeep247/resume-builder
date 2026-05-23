@@ -7,6 +7,7 @@ import {
   Palette, ShieldCheck, Loader2, Trash2
 } from "lucide-react";
 import { apiUrl } from "@/lib/api";
+import { error as logError } from "@/lib/logger";
 
 export const Route = createFileRoute("/app/builder")({
   head: () => ({ meta: [{ title: "Resume Builder — Lumina" }] }),
@@ -268,7 +269,10 @@ function BuilderPage() {
           setDraft(createEmptyDraft());
         }
       } catch (error) {
-        console.error("Failed to fetch draft", error);
+        logError("Failed to fetch draft", {
+          message: error instanceof Error ? error.message : String(error),
+          draftId,
+        });
         setDraft(createEmptyDraft());
       }
     };
@@ -328,7 +332,10 @@ function BuilderPage() {
         navigate({ to: "/app/builder", search: { id: effectiveResumeId, mode: "edit" } });
       }
     } catch (error) {
-      console.error(error);
+      logError("Failed to save draft", {
+        message: error instanceof Error ? error.message : String(error),
+        resumeId: effectiveResumeId,
+      });
       setSaveStatus("error");
       setSaveError(error instanceof Error ? error.message : "Unable to save draft");
     }
