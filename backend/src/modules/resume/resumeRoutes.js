@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { requireAuth } = require('../../middlewares/requireAuth');
 const {
 	listSections,
 	getSection,
@@ -13,6 +14,8 @@ const {
 	updateDraft,
 	updateResume,
 } = require('./resumeController');
+
+router.use(requireAuth);
 
 router.get('/', listResumes);
 router.post('/', createResume);

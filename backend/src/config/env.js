@@ -3,6 +3,7 @@ require('dotenv').config();
 const env = {
   NODE_ENV: process.env.NODE_ENV || 'development',
   PORT: process.env.PORT || 4001,
+  MONGODB_DB_NAME: process.env.MONGODB_DB_NAME || 'resume-builder',
   MONGODB_URI: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/resume-builder',
   JWT_SECRET: process.env.JWT_SECRET || 'change-this-secret',
   LOG_LEVEL: process.env.LOG_LEVEL,

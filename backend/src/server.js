@@ -5,6 +5,7 @@ const authRoutes = require('./modules/auth/authRoutes');
 const resumeRoutes = require('./modules/resume/resumeRoutes');
 const templateRoutes = require('./modules/template/templateRoutes');
 const db = require('./config/db');
+const { bootstrapDatabase } = require('./config/bootstrap');
 const logger = require('./lib/logger');
 const { env } = require('./config/env');
 
@@ -38,22 +39,30 @@ app.use((err, req, res, next) => {
 
 const PORT = env.PORT;
 
-db.connect().then(() => {
-  app.listen(PORT, () => {
-    logger.banner([
-      'NPY BACKEND STARTING - Resume API',
-      `Port: ${PORT}`,
-      `MongoDB: ${env.MONGODB_URI ? 'configured' : 'default local URI'}`,
-      `Environment: ${env.NODE_ENV}`,
-      `Service: ${env.SERVICE_NAME}`,
-    ]);
-    logger.info(`Backend listening on http://localhost:${PORT}`);
-    logger.info('Environment ready', {
-      nodeEnv: env.NODE_ENV,
-      port: PORT,
+db.connect()
+  .then(() => bootstrapDatabase())
+  .then(() => {
+    app.listen(PORT, () => {
+      logger.banner([
+        'NPY BACKEND STARTING - Resume API',
+        `Port: ${PORT}`,
+        `MongoDB: ${env.MONGODB_URI ? 'configured' : 'default local URI'}`,
+        `Environment: ${env.NODE_ENV}`,
+        `Service: ${env.SERVICE_NAME}`,
+      ]);
+      logger.info(`Backend listening on http://localhost:${PORT}`);
+      logger.info('Environment ready', {
+        nodeEnv: env.NODE_ENV,
+        port: PORT,
+      });
     });
+  })
+  .catch((error) => {
+    logger.error('Backend startup failed', {
+      message: error.message,
+    });
+    process.exit(1);
   });
-});
 
 process.on('unhandledRejection', (reason) => {
   logger.error('Unhandled promise rejection', {

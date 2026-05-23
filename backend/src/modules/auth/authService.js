@@ -34,4 +34,44 @@ async function login({ email, password }) {
   return { user: { id: user._id.toString(), name: user.name, email: user.email }, token };
 }
 
-module.exports = { register, login };
+function parseBearerToken(authorizationHeader) {
+  if (!authorizationHeader || typeof authorizationHeader !== 'string') {
+    return null;
+  }
+
+  const [scheme, token] = authorizationHeader.split(' ');
+  if (!scheme || !token || scheme.toLowerCase() !== 'bearer') {
+    return null;
+  }
+
+  return token;
+}
+
+async function getCurrentUserFromAuthHeader(authorizationHeader) {
+  const token = parseBearerToken(authorizationHeader);
+  if (!token) {
+    const err = new Error('Missing or invalid authorization header');
+    err.status = 401;
+    throw err;
+  }
+
+  let payload;
+  try {
+    payload = jwt.verify(token, JWT_SECRET);
+  } catch {
+    const err = new Error('Invalid or expired token');
+    err.status = 401;
+    throw err;
+  }
+
+  const user = await User.findById(payload.id);
+  if (!user) {
+    const err = new Error('User not found');
+    err.status = 401;
+    throw err;
+  }
+
+  return { id: user._id.toString(), name: user.name, email: user.email };
+}
+
+module.exports = { register, login, getCurrentUserFromAuthHeader };

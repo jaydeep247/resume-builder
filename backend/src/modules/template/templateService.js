@@ -24,5 +24,6 @@ async function getTemplateById(id) {
 
 module.exports = {
   getAllTemplates,
-  getTemplateById
+  getTemplateById,
+  seedTemplates,
 };

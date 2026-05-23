@@ -29,3 +29,235 @@
 2026-05-23 05:14:18 [backend] info: ====================================================================================
 2026-05-23 05:14:18 [backend] info: Backend listening on http://localhost:4001
 2026-05-23 05:14:18 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 05:20:39 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resumebuilder"}
+2026-05-23 05:20:39 [backend] info: ====================================================================================
+2026-05-23 05:20:39 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 05:20:39 [backend] info: Port: 4001
+2026-05-23 05:20:39 [backend] info: MongoDB: configured
+2026-05-23 05:20:39 [backend] info: Environment: development
+2026-05-23 05:20:39 [backend] info: Service: backend
+2026-05-23 05:20:39 [backend] info: ====================================================================================
+2026-05-23 05:20:39 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 05:20:39 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 05:28:14 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resumebuilder"}
+2026-05-23 05:28:14 [backend] info: ====================================================================================
+2026-05-23 05:28:14 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 05:28:14 [backend] info: Port: 4001
+2026-05-23 05:28:14 [backend] info: MongoDB: configured
+2026-05-23 05:28:14 [backend] info: Environment: development
+2026-05-23 05:28:14 [backend] info: Service: backend
+2026-05-23 05:28:14 [backend] info: ====================================================================================
+2026-05-23 05:28:14 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 05:28:14 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 05:30:57 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resumebuilder"}
+2026-05-23 05:30:57 [backend] info: ====================================================================================
+2026-05-23 05:30:57 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 05:30:57 [backend] info: Port: 4001
+2026-05-23 05:30:57 [backend] info: MongoDB: configured
+2026-05-23 05:30:57 [backend] info: Environment: development
+2026-05-23 05:30:57 [backend] info: Service: backend
+2026-05-23 05:30:57 [backend] info: ====================================================================================
+2026-05-23 05:30:57 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 05:30:57 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 05:31:05 [backend] http: GET /api/health -> 200 (9ms)
+2026-05-23 05:31:07 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:31:48 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:31:48 [backend] warn: GET /api/auth/me -> 401 (7ms)
+2026-05-23 05:31:53 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 05:31:58 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 05:32:03 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:32:06 [backend] http: POST /api/auth/register -> 200 (92ms)
+2026-05-23 05:32:07 [backend] http: GET /api/auth/me -> 200 (5ms)
+2026-05-23 05:32:07 [backend] http: GET /api/auth/me -> 304 (3ms)
+2026-05-23 05:32:19 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:32:19 [backend] http: GET /api/health -> 200 (2ms)
+2026-05-23 05:32:24 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:32:29 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 05:32:32 [backend] http: POST /api/auth/login -> 200 (64ms)
+2026-05-23 05:32:32 [backend] http: GET /api/auth/me -> 304 (3ms)
+2026-05-23 05:32:32 [backend] http: GET /api/auth/me -> 304 (3ms)
+2026-05-23 05:35:33 [backend] http: POST /api/resumes -> 201 (11ms)
+2026-05-23 05:35:33 [backend] http: GET /api/resumes/draft-1779514533428 -> 200 (7ms)
+2026-05-23 05:42:28 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resume-builder"}
+2026-05-23 05:42:28 [backend] info: ====================================================================================
+2026-05-23 05:42:28 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 05:42:28 [backend] info: Port: 4001
+2026-05-23 05:42:28 [backend] info: MongoDB: configured
+2026-05-23 05:42:28 [backend] info: Environment: development
+2026-05-23 05:42:28 [backend] info: Service: backend
+2026-05-23 05:42:28 [backend] info: ====================================================================================
+2026-05-23 05:42:28 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 05:42:28 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 05:43:21 [backend] http: PUT /api/resumes/draft-1779514533428 -> 200 (28ms)
+2026-05-23 05:43:29 [backend] http: GET /api/health -> 200 (2ms)
+2026-05-23 05:43:29 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:43:31 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 05:43:31 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:43:36 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 05:43:41 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:43:45 [backend] warn: POST /api/auth/register -> 400 (5ms)
+2026-05-23 05:43:46 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 05:43:51 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:43:56 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 05:43:59 [backend] http: POST /api/auth/register -> 200 (72ms)
+2026-05-23 05:43:59 [backend] http: GET /api/auth/me -> 200 (6ms)
+2026-05-23 05:43:59 [backend] http: GET /api/auth/me -> 304 (3ms)
+2026-05-23 05:57:34 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resume-builder"}
+2026-05-23 05:57:34 [backend] info: ====================================================================================
+2026-05-23 05:57:34 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 05:57:34 [backend] info: Port: 4001
+2026-05-23 05:57:34 [backend] info: MongoDB: configured
+2026-05-23 05:57:34 [backend] info: Environment: development
+2026-05-23 05:57:34 [backend] info: Service: backend
+2026-05-23 05:57:34 [backend] info: ====================================================================================
+2026-05-23 05:57:34 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 05:57:34 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 05:58:43 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resume-builder"}
+2026-05-23 05:58:43 [backend] info: ====================================================================================
+2026-05-23 05:58:43 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 05:58:43 [backend] info: Port: 4001
+2026-05-23 05:58:43 [backend] info: MongoDB: configured
+2026-05-23 05:58:43 [backend] info: Environment: development
+2026-05-23 05:58:43 [backend] info: Service: backend
+2026-05-23 05:58:43 [backend] info: ====================================================================================
+2026-05-23 05:58:43 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 05:58:43 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 05:58:53 [backend] http: GET /api/health -> 200 (5ms)
+2026-05-23 05:58:53 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:58:56 [backend] http: GET /api/health -> 200 (2ms)
+2026-05-23 05:58:56 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:04 [backend] http: GET /api/health -> 200 (3ms)
+2026-05-23 05:59:04 [backend] http: GET /api/health -> 200 (4ms)
+2026-05-23 05:59:09 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:10 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:10 [backend] http: GET /api/health -> 200 (5ms)
+2026-05-23 05:59:15 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:20 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:25 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:30 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:35 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 05:59:40 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:45 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:50 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 05:59:55 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 06:00:00 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 06:00:04 [backend] http: POST /api/auth/register -> 200 (84ms)
+2026-05-23 06:00:04 [backend] http: GET /api/auth/me -> 200 (5ms)
+2026-05-23 06:00:04 [backend] http: GET /api/auth/me -> 304 (3ms)
+2026-05-23 06:03:17 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resume-builder"}
+2026-05-23 06:03:17 [backend] info: ====================================================================================
+2026-05-23 06:03:17 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 06:03:17 [backend] info: Port: 4001
+2026-05-23 06:03:17 [backend] info: MongoDB: configured
+2026-05-23 06:03:17 [backend] info: Environment: development
+2026-05-23 06:03:17 [backend] info: Service: backend
+2026-05-23 06:03:17 [backend] info: ====================================================================================
+2026-05-23 06:03:17 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 06:03:17 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 06:07:31 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resume-builder"}
+2026-05-23 06:07:31 [backend] info: ====================================================================================
+2026-05-23 06:07:31 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 06:07:31 [backend] info: Port: 4001
+2026-05-23 06:07:31 [backend] info: MongoDB: configured
+2026-05-23 06:07:31 [backend] info: Environment: development
+2026-05-23 06:07:31 [backend] info: Service: backend
+2026-05-23 06:07:31 [backend] info: ====================================================================================
+2026-05-23 06:07:31 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 06:07:31 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 06:07:39 [backend] http: GET /api/health -> 200 (5ms)
+2026-05-23 06:07:39 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 06:07:41 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 06:07:41 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 06:07:50 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 06:07:50 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 06:07:55 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 06:07:56 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 06:07:56 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 06:08:01 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 06:08:06 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 06:08:08 [backend] http: POST /api/auth/register -> 200 (83ms)
+2026-05-23 06:08:08 [backend] http: GET /api/auth/me -> 200 (6ms)
+2026-05-23 06:08:08 [backend] http: GET /api/auth/me -> 304 (4ms)
+backend | 2026-05-23 12:30:05 [backend] warn: Resetting MongoDB database {"uri":"mongodb://127.0.0.1:27017/resume-builder","dbName":"resume-builder"}
+backend | 2026-05-23 12:30:05 [backend] info: MongoDB database reset complete {"dbName":"resume-builder"}
+2026-05-23 07:01:40 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resume-builder","dbName":"resume-builder"}
+2026-05-23 07:01:40 [backend] info: ====================================================================================
+2026-05-23 07:01:40 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 07:01:40 [backend] info: Port: 4001
+2026-05-23 07:01:40 [backend] info: MongoDB: configured
+2026-05-23 07:01:40 [backend] info: Environment: development
+2026-05-23 07:01:40 [backend] info: Service: backend
+2026-05-23 07:01:40 [backend] info: ====================================================================================
+2026-05-23 07:01:40 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 07:01:40 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 07:04:00 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resume-builder","dbName":"resume-builder"}
+2026-05-23 07:04:00 [backend] info: ====================================================================================
+2026-05-23 07:04:00 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 07:04:00 [backend] info: Port: 4001
+2026-05-23 07:04:00 [backend] info: MongoDB: configured
+2026-05-23 07:04:00 [backend] info: Environment: development
+2026-05-23 07:04:00 [backend] info: Service: backend
+2026-05-23 07:04:00 [backend] info: ====================================================================================
+2026-05-23 07:04:00 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 07:04:00 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 07:04:48 [backend] http: GET /api/health -> 200 (3ms)
+2026-05-23 07:04:48 [backend] warn: GET /api/auth/me -> 401 (6ms)
+2026-05-23 07:04:53 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 07:04:56 [backend] http: POST /api/auth/login -> 200 (95ms)
+2026-05-23 07:04:56 [backend] http: GET /api/auth/me -> 200 (5ms)
+2026-05-23 07:04:56 [backend] http: GET /api/auth/me -> 304 (4ms)
+2026-05-23 07:06:57 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resume-builder","dbName":"resume-builder"}
+2026-05-23 07:06:57 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-05-23 07:06:57 [backend] info: ====================================================================================
+2026-05-23 07:06:57 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 07:06:57 [backend] info: Port: 4001
+2026-05-23 07:06:57 [backend] info: MongoDB: configured
+2026-05-23 07:06:57 [backend] info: Environment: development
+2026-05-23 07:06:57 [backend] info: Service: backend
+2026-05-23 07:06:57 [backend] info: ====================================================================================
+2026-05-23 07:06:57 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 07:06:57 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 07:07:53 [backend] info: Connected to MongoDB {"uri":"mongodb://mongo:27017/resume-builder","dbName":"resume-builder"}
+2026-05-23 07:07:53 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-05-23 07:07:53 [backend] info: ====================================================================================
+2026-05-23 07:07:53 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 07:07:53 [backend] info: Port: 4001
+2026-05-23 07:07:53 [backend] info: MongoDB: configured
+2026-05-23 07:07:53 [backend] info: Environment: development
+2026-05-23 07:07:53 [backend] info: Service: backend
+2026-05-23 07:07:53 [backend] info: ====================================================================================
+2026-05-23 07:07:53 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 07:07:53 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 07:08:09 [backend] http: GET /api/auth/me -> 304 (11ms)
+2026-05-23 07:08:27 [backend] http: GET /api/health -> 200 (2ms)
+2026-05-23 07:08:27 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 07:08:29 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 07:08:29 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 07:08:34 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 07:08:39 [backend] http: GET /api/health -> 200 (0ms)
+2026-05-23 07:08:44 [backend] http: GET /api/health -> 200 (1ms)
+2026-05-23 07:08:48 [backend] http: POST /api/auth/register -> 200 (100ms)
+2026-05-23 07:08:48 [backend] http: GET /api/auth/me -> 200 (4ms)
+2026-05-23 07:08:48 [backend] http: GET /api/auth/me -> 304 (3ms)
+2026-05-23 07:14:46 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-05-23 07:14:46 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-05-23 07:14:46 [backend] info: ====================================================================================
+2026-05-23 07:14:46 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 07:14:46 [backend] info: Port: 4001
+2026-05-23 07:14:46 [backend] info: MongoDB: configured
+2026-05-23 07:14:46 [backend] info: Environment: development
+2026-05-23 07:14:46 [backend] info: Service: backend
+2026-05-23 07:14:46 [backend] info: ====================================================================================
+2026-05-23 07:14:46 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 07:14:46 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-05-23 07:16:54 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-05-23 07:16:54 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-05-23 07:16:54 [backend] info: ====================================================================================
+2026-05-23 07:16:54 [backend] info: NPY BACKEND STARTING - Resume API
+2026-05-23 07:16:54 [backend] info: Port: 4001
+2026-05-23 07:16:54 [backend] info: MongoDB: configured
+2026-05-23 07:16:54 [backend] info: Environment: development
+2026-05-23 07:16:54 [backend] info: Service: backend
+2026-05-23 07:16:54 [backend] info: ====================================================================================
+2026-05-23 07:16:54 [backend] info: Backend listening on http://localhost:4001
+2026-05-23 07:16:54 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}

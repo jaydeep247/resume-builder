@@ -6,7 +6,7 @@ import {
   Plus, GripVertical, ChevronDown, Sparkles, Download, ZoomIn, ZoomOut,
   Palette, ShieldCheck, Loader2, Trash2
 } from "lucide-react";
-import { apiUrl } from "@/lib/api";
+import { authFetch } from "@/lib/auth";
 import { error as logError } from "@/lib/logger";
 
 export const Route = createFileRoute("/app/builder")({
@@ -260,7 +260,11 @@ function BuilderPage() {
       }
 
       try {
-        const res = await fetch(apiUrl(`/api/resumes/${draftId}`));
+        const res = await authFetch(`/api/resumes/${draftId}`);
+        if (res.status === 401) {
+          navigate({ to: "/login", replace: true });
+          return;
+        }
         if (res.ok) {
           const data = await res.json();
           setDraft(normalizeDraft(data));
@@ -277,7 +281,7 @@ function BuilderPage() {
       }
     };
     loadDraft();
-  }, [draftId]);
+  }, [draftId, navigate]);
 
   const activeSectionConfig = SECTIONS_CONFIG.find(s => s.id === active)!;
   const sectionData = draft[active as keyof Draft];
@@ -292,11 +296,16 @@ function BuilderPage() {
       const payload = buildSavePayload(draft);
 
       if (!effectiveResumeId) {
-        const createResponse = await fetch(apiUrl("/api/resumes"), {
+        const createResponse = await authFetch("/api/resumes", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify(payload),
         });
+
+        if (createResponse.status === 401) {
+          navigate({ to: "/login", replace: true });
+          return;
+        }
 
         if (!createResponse.ok) {
           throw new Error("Failed to create a draft");
@@ -311,13 +320,18 @@ function BuilderPage() {
         return;
       }
 
-      const response = await fetch(apiUrl(`/api/resumes/${effectiveResumeId}`), {
+      const response = await authFetch(`/api/resumes/${effectiveResumeId}`, {
         method: "PUT",
         headers: {
           "content-type": "application/json",
         },
         body: JSON.stringify(payload),
       });
+
+      if (response.status === 401) {
+        navigate({ to: "/login", replace: true });
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("Failed to save draft");

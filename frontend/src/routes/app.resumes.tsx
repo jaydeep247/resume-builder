@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Plus, MoreHorizontal, FileText, Download, Copy } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import { apiUrl } from "@/lib/api";
+import { authFetch } from "@/lib/auth";
 import { error as logError } from "@/lib/logger";
 import { useEffect, useState } from "react";
 
@@ -37,9 +37,14 @@ function ResumesPage() {
 
   const handleCreateDraft = async () => {
     try {
-      const res = await fetch(apiUrl("/api/resumes"), {
+      const res = await authFetch("/api/resumes", {
         method: "POST",
       });
+
+      if (res.status === 401) {
+        navigate({ to: "/login", replace: true });
+        return;
+      }
 
       if (!res.ok) {
         throw new Error("Failed to create draft");
@@ -58,7 +63,12 @@ function ResumesPage() {
   useEffect(() => {
     const loadDrafts = async () => {
       try {
-        const response = await fetch(apiUrl("/api/resumes"));
+        const response = await authFetch("/api/resumes");
+
+        if (response.status === 401) {
+          navigate({ to: "/login", replace: true });
+          return;
+        }
 
         if (!response.ok) {
           throw new Error("Failed to load drafts");
@@ -74,7 +84,7 @@ function ResumesPage() {
     };
 
     loadDrafts();
-  }, []);
+  }, [navigate]);
 
   const cards = drafts.length
     ? drafts.map((draft, index) => {

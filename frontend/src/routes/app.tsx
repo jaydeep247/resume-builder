@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { AppSidebar } from "@/components/AppSidebar";
 import { AppTopbar } from "@/components/AppTopbar";
-import { getSession } from "@/lib/auth";
+import { getSession, validateSession } from "@/lib/auth";
 
 export const Route = createFileRoute("/app")({
   component: AppLayout,
@@ -14,12 +14,30 @@ function AppLayout() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!getSession()) {
-      navigate({ to: "/login", replace: true });
-      return;
+    let cancelled = false;
+
+    async function ensureSession() {
+      if (!getSession()) {
+        navigate({ to: "/login", replace: true });
+        return;
+      }
+
+      const session = await validateSession();
+      if (!session) {
+        navigate({ to: "/login", replace: true });
+        return;
+      }
+
+      if (!cancelled) {
+        setReady(true);
+      }
     }
 
-    setReady(true);
+    ensureSession();
+
+    return () => {
+      cancelled = true;
+    };
   }, [navigate]);
 
   if (!ready) {

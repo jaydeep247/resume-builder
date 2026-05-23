@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/Logo";
 import { apiUrl } from "@/lib/api";
-import { getSession, loginUser, registerUser, saveSession, type AuthSession } from "@/lib/auth";
+import { getSession, loginUser, registerUser, saveSession, type AuthSession, validateSession } from "@/lib/auth";
 
 type AuthMode = "login" | "register";
 
@@ -36,9 +36,24 @@ export function AuthScreen({ mode }: AuthScreenProps) {
     : "Create a workspace to start building ATS-ready resumes in minutes.";
 
   useEffect(() => {
-    if (getSession()) {
-      navigate({ to: "/app/dashboard", replace: true });
+    let cancelled = false;
+
+    async function redirectIfAuthenticated() {
+      if (!getSession()) {
+        return;
+      }
+
+      const session = await validateSession();
+      if (session && !cancelled) {
+        navigate({ to: "/app/dashboard", replace: true });
+      }
     }
+
+    redirectIfAuthenticated();
+
+    return () => {
+      cancelled = true;
+    };
   }, [navigate]);
 
   useEffect(() => {
@@ -58,9 +73,11 @@ export function AuthScreen({ mode }: AuthScreenProps) {
     }
 
     checkBackend();
+    const intervalId = window.setInterval(checkBackend, 5000);
 
     return () => {
       cancelled = true;
+      window.clearInterval(intervalId);
     };
   }, []);
 

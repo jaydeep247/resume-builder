@@ -200,6 +200,19 @@ This section captures the AI and product features that can be added to the curre
 - `backend/src/modules/resume` for resume CRUD
 - `backend/src/modules/template` for template management
 
+## MongoDB Reset
+
+The backend stores users, resumes, and templates in MongoDB.
+
+To reset the local database from scratch, run:
+
+```bash
+cd backend
+npm run reset:db
+```
+
+If you are using Docker Compose and want a fully clean local database, you can also remove the `mongo_data` volume and start the stack again.
+
 ## Simple Architecture Summary
 
 Browser -> React UI -> Express API -> MongoDB / Redis -> Response back to React UI
