@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Crown, Check, Search } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { TEMPLATE_CATALOG, type TemplateId } from "@/components/templates";
 
 export const Route = createFileRoute("/app/templates")({
   head: () => ({ meta: [{ title: "Templates — Lumina" }] }),
@@ -8,16 +9,7 @@ export const Route = createFileRoute("/app/templates")({
 });
 
 const categories = ["All", "Minimal", "Modern", "Creative", "Executive", "Tech", "Academic"];
-const templates = [
-  { name: "Apex", category: "Modern", pro: false, accent: "var(--primary)" },
-  { name: "Monolith", category: "Minimal", pro: false, accent: "var(--foreground)" },
-  { name: "Aurora", category: "Creative", pro: true, accent: "var(--secondary)" },
-  { name: "Quantum", category: "Tech", pro: false, accent: "var(--accent)" },
-  { name: "Executive", category: "Executive", pro: true, accent: "var(--foreground)" },
-  { name: "Atlas", category: "Modern", pro: false, accent: "var(--primary)" },
-  { name: "Prism", category: "Creative", pro: true, accent: "var(--secondary)" },
-  { name: "Scholar", category: "Academic", pro: false, accent: "var(--accent)" },
-];
+const templates = TEMPLATE_CATALOG;
 
 function TemplatesPage() {
   return (
@@ -55,7 +47,10 @@ function TemplatesPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {templates.map((t) => (
-          <div key={t.name} className="group rounded-2xl border border-border bg-card overflow-hidden shadow-soft hover:shadow-elevated transition-all hover:-translate-y-1">
+          <div
+            key={t.id}
+            className="group rounded-2xl border border-border bg-card overflow-hidden shadow-soft hover:shadow-elevated transition-all hover:-translate-y-1"
+          >
             <div className="aspect-[3/4] bg-muted/40 p-5 relative overflow-hidden">
               {t.pro && (
                 <span className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest bg-gradient-brand text-white px-2 py-1 rounded-full">
@@ -74,7 +69,10 @@ function TemplatesPage() {
                     <div className="h-1 w-full bg-slate-100 rounded" />
                   </div>
                   <div className="col-span-2 space-y-1">
-                    <div className="h-1.5 w-16 rounded" style={{ background: t.accent, opacity: 0.7 }} />
+                    <div
+                      className="h-1.5 w-16 rounded"
+                      style={{ background: t.accent, opacity: 0.7 }}
+                    />
                     <div className="h-1 w-full bg-slate-200 rounded" />
                     <div className="h-1 w-full bg-slate-100 rounded" />
                     <div className="h-1 w-3/4 bg-slate-100 rounded" />
@@ -89,7 +87,12 @@ function TemplatesPage() {
                   {t.category}
                 </span>
               </div>
-              <Link to="/app/builder" className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary/10 text-primary px-3 py-2 text-xs font-bold hover:bg-primary hover:text-primary-foreground transition-all">
+              <p className="mb-3 text-[11px] leading-5 text-muted-foreground">{t.description}</p>
+              <Link
+                to="/app/builder"
+                search={{ template: t.id as TemplateId, mode: "create" }}
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary/10 text-primary px-3 py-2 text-xs font-bold hover:bg-primary hover:text-primary-foreground transition-all"
+              >
                 <Check className="size-3.5" /> Use template
               </Link>
             </div>
