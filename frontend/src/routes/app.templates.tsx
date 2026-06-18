@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Crown, Check, Search } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { TEMPLATE_CATALOG, type TemplateId } from "@/components/templates";
+import { TemplateThumbnail } from "@/components/TemplateThumbnail";
 
 export const Route = createFileRoute("/app/templates")({
   head: () => ({ meta: [{ title: "Templates — Lumina" }] }),
@@ -51,33 +52,14 @@ function TemplatesPage() {
             key={t.id}
             className="group rounded-2xl border border-border bg-card overflow-hidden shadow-soft hover:shadow-elevated transition-all hover:-translate-y-1"
           >
-            <div className="aspect-[3/4] bg-muted/40 p-5 relative overflow-hidden">
+            <div className="aspect-[3/4] bg-muted/40 relative overflow-hidden">
               {t.pro && (
                 <span className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest bg-gradient-brand text-white px-2 py-1 rounded-full">
                   <Crown className="size-3" /> Pro
                 </span>
               )}
-              <div className="absolute inset-5 bg-white rounded-md shadow-soft p-4 group-hover:scale-105 transition-transform duration-500">
-                <div className="h-2 w-2/3 mb-1.5 rounded" style={{ background: t.accent }} />
-                <div className="h-1 w-1/2 bg-slate-300 rounded" />
-                <div className="mt-4 h-px w-full" style={{ background: t.accent, opacity: 0.4 }} />
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  <div className="col-span-1 space-y-1">
-                    <div className="h-1 w-full bg-slate-200 rounded" />
-                    <div className="h-1 w-2/3 bg-slate-100 rounded" />
-                    <div className="h-1.5 w-12 rounded mt-2" style={{ background: t.accent }} />
-                    <div className="h-1 w-full bg-slate-100 rounded" />
-                  </div>
-                  <div className="col-span-2 space-y-1">
-                    <div
-                      className="h-1.5 w-16 rounded"
-                      style={{ background: t.accent, opacity: 0.7 }}
-                    />
-                    <div className="h-1 w-full bg-slate-200 rounded" />
-                    <div className="h-1 w-full bg-slate-100 rounded" />
-                    <div className="h-1 w-3/4 bg-slate-100 rounded" />
-                  </div>
-                </div>
+              <div className="absolute inset-0 group-hover:scale-105 transition-transform duration-500 origin-center">
+                <TemplateThumbnail id={t.id} accentColor={t.accent} />
               </div>
             </div>
             <div className="p-4 border-t border-border">

@@ -607,96 +607,121 @@ function BuilderPage() {
     setResumeData((prev) => {
       if (section === "workExperience") {
         const nextExperience = [...prev.experience];
-        const current = nextExperience[index];
+        const current = nextExperience[index] || {
+          id: createEntityId("exp", index, patch.company || "new"),
+          company: "",
+          title: "",
+          startDate: "",
+          endDate: "",
+          location: "",
+          description: "",
+        };
 
-        if (current) {
-          nextExperience[index] = {
-            ...current,
-            title: patch.title ?? current.title,
-            company: patch.company ?? current.company,
-            startDate: patch.startDate ?? current.startDate,
-            endDate: patch.endDate ?? current.endDate,
-            location: patch.location ?? current.location,
-            description: patch.description ?? current.description,
-          };
-        }
+        nextExperience[index] = {
+          ...current,
+          title: patch.title ?? current.title,
+          company: patch.company ?? current.company,
+          startDate: patch.startDate ?? current.startDate,
+          endDate: patch.endDate ?? current.endDate,
+          location: patch.location ?? current.location,
+          description: patch.description ?? current.description,
+        };
 
         return { ...prev, experience: nextExperience };
       }
 
       if (section === "education") {
         const nextEducation = [...prev.education];
-        const current = nextEducation[index];
+        const current = nextEducation[index] || {
+          id: createEntityId("edu", index, patch.school || "new"),
+          school: "",
+          degree: "",
+          fieldOfStudy: "",
+          startDate: "",
+          endDate: "",
+          description: "",
+        };
 
-        if (current) {
-          nextEducation[index] = {
-            ...current,
-            school: patch.school ?? current.school,
-            degree: patch.degree ?? current.degree,
-            fieldOfStudy: patch.fieldOfStudy ?? current.fieldOfStudy,
-            startDate: patch.startDate ?? current.startDate,
-            endDate: patch.endDate ?? current.endDate,
-            description: patch.description ?? current.description,
-          };
-        }
+        nextEducation[index] = {
+          ...current,
+          school: patch.school ?? current.school,
+          degree: patch.degree ?? current.degree,
+          fieldOfStudy: patch.fieldOfStudy ?? current.fieldOfStudy,
+          startDate: patch.startDate ?? current.startDate,
+          endDate: patch.endDate ?? current.endDate,
+          description: patch.description ?? current.description,
+        };
 
         return { ...prev, education: nextEducation };
       }
 
       if (section === "projects") {
         const nextProjects = [...prev.projects];
-        const current = nextProjects[index];
+        const current = nextProjects[index] || {
+          id: createEntityId("proj", index, patch.projectName || "new"),
+          name: "",
+          description: "",
+          url: "",
+        };
 
-        if (current) {
-          nextProjects[index] = {
-            ...current,
-            name: patch.projectName ?? current.name,
-            description: patch.description ?? current.description,
-            url: patch.url ?? current.url,
-          };
-        }
+        nextProjects[index] = {
+          ...current,
+          name: patch.projectName ?? current.name,
+          description: patch.description ?? current.description,
+          url: patch.url ?? current.url,
+        };
 
         return { ...prev, projects: nextProjects };
       }
 
       if (section === "certifications") {
         const nextCertifications = [...prev.certifications];
-        const current = nextCertifications[index];
+        const current = nextCertifications[index] || {
+          id: createEntityId("cert", index, patch.certificationName || "new"),
+          name: "",
+          issuer: "",
+          date: "",
+        };
 
-        if (current) {
-          nextCertifications[index] = {
-            ...current,
-            name: patch.certificationName ?? current.name,
-            issuer: patch.issuer ?? current.issuer,
-            date: patch.issueDate ?? current.date,
-          };
-        }
+        nextCertifications[index] = {
+          ...current,
+          name: patch.certificationName ?? current.name,
+          issuer: patch.issuer ?? current.issuer,
+          date: patch.issueDate ?? current.date,
+        };
 
         return { ...prev, certifications: nextCertifications };
       }
 
       if (section === "languages") {
         const nextLanguages = [...prev.languages];
-        const current = nextLanguages[index];
+        const current = nextLanguages[index] || {
+          id: createEntityId("lang", index, patch.language || "new"),
+          name: "",
+          proficiency: "",
+        };
 
-        if (current) {
-          nextLanguages[index] = {
-            ...current,
-            name: patch.language ?? current.name,
-            proficiency: patch.proficiency ?? current.proficiency,
-          };
-        }
+        nextLanguages[index] = {
+          ...current,
+          name: patch.language ?? current.name,
+          proficiency: patch.proficiency ?? current.proficiency,
+        };
 
         return { ...prev, languages: nextLanguages };
       }
 
       if (section === "skills") {
         const nextSkills = [...prev.skills];
-        const current = nextSkills[index];
+        const current = nextSkills[index] || {
+          id: createEntityId("skill", index, "new"),
+          name: "",
+          level: 0,
+        };
 
-        if (typeof current === "string") {
-          nextSkills[index] = valueOrEmpty(patch.name ?? patch.skill ?? current);
-        }
+        nextSkills[index] = {
+          ...(typeof current === "string" ? { id: createEntityId("skill", index, "new"), name: "", level: 0 } : current),
+          name: valueOrEmpty(patch.name ?? patch.skill ?? (typeof current === "string" ? current : current.name)),
+        };
 
         return { ...prev, skills: nextSkills };
       }
@@ -714,14 +739,16 @@ function BuilderPage() {
 
     setResumeData((prev) => {
       const nextSkills = [...prev.skills];
-      const current = nextSkills[index];
+      const current = nextSkills[index] || {
+        id: createEntityId("skill", index, value || "new"),
+        name: "",
+        level: 0,
+      };
 
-      if (current) {
-        nextSkills[index] = {
-          ...current,
-          name: value,
-        };
-      }
+      nextSkills[index] = {
+        ...current,
+        name: value,
+      };
 
       return { ...prev, skills: nextSkills };
     });

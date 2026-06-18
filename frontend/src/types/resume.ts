@@ -76,7 +76,9 @@ export type TemplateId =
   | "prism"
   | "slate"
   | "ember"
-  | "zenith";
+  | "zenith"
+  | "infographic"
+  | "atsresume";
 
 export interface TemplateProps {
   data: ResumeData;

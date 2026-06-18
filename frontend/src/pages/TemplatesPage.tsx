@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { TEMPLATE_META_LIST, type TemplateCategory } from "@/templates/registry";
+import { TemplateThumbnail } from "@/components/TemplateThumbnail";
 
 const tabs: Array<"" | TemplateCategory> = [
   "",
@@ -85,11 +86,12 @@ const S: Record<string, React.CSSProperties> = {
     background: "#ffffff",
     overflow: "hidden",
     cursor: "pointer",
+    transition: "transform 0.15s, box-shadow 0.15s",
   },
   thumb: {
     height: "210px",
-    background: "#f1f5f9",
-    padding: "16px",
+    overflow: "hidden",
+    position: "relative",
   },
   body: {
     padding: "16px",
@@ -151,26 +153,6 @@ const S: Record<string, React.CSSProperties> = {
     borderRadius: "8px",
   },
 };
-
-function TemplateThumbnail({ accentColor }: { accentColor: string }) {
-  return (
-    <svg viewBox="0 0 220 280" width="100%" height="100%" role="img" aria-label="Template preview">
-      <rect x="18" y="12" width="184" height="256" rx="6" fill="#ffffff" />
-      <rect x="38" y="34" width="92" height="10" rx="3" fill={accentColor} />
-      <rect x="38" y="52" width="62" height="5" rx="2" fill="#cbd5e1" />
-      <rect x="38" y="78" width="144" height="2" rx="1" fill={accentColor} opacity="0.45" />
-      <rect x="38" y="104" width="48" height="7" rx="2" fill={accentColor} opacity="0.85" />
-      <rect x="38" y="122" width="144" height="5" rx="2" fill="#cbd5e1" />
-      <rect x="38" y="136" width="124" height="5" rx="2" fill="#e2e8f0" />
-      <rect x="38" y="158" width="48" height="7" rx="2" fill={accentColor} opacity="0.85" />
-      <rect x="38" y="176" width="144" height="5" rx="2" fill="#cbd5e1" />
-      <rect x="38" y="190" width="112" height="5" rx="2" fill="#e2e8f0" />
-      <rect x="38" y="226" width="42" height="12" rx="6" fill={accentColor} opacity="0.22" />
-      <rect x="88" y="226" width="46" height="12" rx="6" fill={accentColor} opacity="0.22" />
-      <rect x="142" y="226" width="40" height="12" rx="6" fill={accentColor} opacity="0.22" />
-    </svg>
-  );
-}
 
 export default function TemplatesPage() {
   const [activeCategory, setActiveCategory] = useState<"" | TemplateCategory>("");
@@ -236,13 +218,17 @@ export default function TemplatesPage() {
                 border: isHighlighted
                   ? `2px solid ${template.accentColor}`
                   : "1px solid #e2e8f0",
+                transform: isHighlighted ? "translateY(-2px)" : "translateY(0)",
+                boxShadow: isHighlighted
+                  ? "0 8px 24px rgba(0,0,0,0.10)"
+                  : "0 1px 4px rgba(0,0,0,0.04)",
               }}
               onMouseEnter={() => setHoveredId(template.id)}
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => setSelectedId(template.id)}
             >
               <div style={S.thumb}>
-                <TemplateThumbnail accentColor={template.accentColor} />
+                <TemplateThumbnail id={template.id} accentColor={template.accentColor} />
               </div>
               <div style={S.body}>
                 <div style={S.row}>

@@ -1,14 +1,18 @@
 import type { ComponentType } from "react";
 import ClassicTemplate from "./ClassicTemplate";
 import SidebarTemplate from "./SidebarTemplate";
-import {
-  AuroraTemplate,
-  ExecutiveTemplate,
-  MinimalTemplate,
-  MonolithTemplate,
-  QuantumTemplate,
-  ScholarTemplate,
-} from "@/components/templates/renderers";
+import ModernTemplate from "./ModernTemplate";
+import MinimalTemplate from "./MinimalTemplate";
+import CreativeTemplate from "./CreativeTemplate";
+import ExecutiveTemplate from "./ExecutiveTemplate";
+import SlateTemplate from "./SlateTemplate";
+import EmberTemplate from "./EmberTemplate";
+import NovaTemplate from "./NovaTemplate";
+import PulseTemplate from "./PulseTemplate";
+import PrismTemplate from "./PrismTemplate";
+import ZenithTemplate from "./ZenithTemplate";
+import InfographicTemplate from "./InfographicTemplate";
+import ATSRESUMETemplate from "./ATSRESUMETemplate";
 import type { TemplateId, TemplateProps } from "@/types/resume";
 
 export type TemplateCategory =
@@ -32,16 +36,18 @@ export interface TemplateMeta {
 export const TEMPLATE_REGISTRY: Record<TemplateId, ComponentType<TemplateProps>> = {
   classic: ClassicTemplate,
   sidebar: SidebarTemplate,
-  modern: QuantumTemplate,
+  modern: ModernTemplate,
   minimal: MinimalTemplate,
-  creative: AuroraTemplate,
+  creative: CreativeTemplate,
   executive: ExecutiveTemplate,
-  nova: QuantumTemplate,
-  pulse: QuantumTemplate,
-  prism: AuroraTemplate,
-  slate: MonolithTemplate,
-  ember: MinimalTemplate,
-  zenith: ExecutiveTemplate,
+  nova: NovaTemplate,
+  pulse: PulseTemplate,
+  prism: PrismTemplate,
+  slate: SlateTemplate,
+  ember: EmberTemplate,
+  zenith: ZenithTemplate,
+  infographic: InfographicTemplate,
+  atsresume: ATSRESUMETemplate,
 };
 
 export const TEMPLATE_META_LIST: TemplateMeta[] = [
@@ -151,6 +157,24 @@ export const TEMPLATE_META_LIST: TemplateMeta[] = [
     description: "A technical resume built for software, data, cloud, and systems roles.",
     accentColor: "#0891b2",
     atsSafe: false,
+    isPro: false,
+  },
+  {
+    id: "infographic",
+    label: "Infographic",
+    category: "Creative",
+    description: "Visual timeline, skill bars, and stats footer. Makes data-heavy resumes scannable.",
+    accentColor: "#e53e3e",
+    atsSafe: false,
+    isPro: true,
+  },
+  {
+    id: "atsresume",
+    label: "ATS Resume",
+    category: "Tech",
+    description: "A highly optimized ATS friendly template.",
+    accentColor: "#0f172a",
+    atsSafe: true,
     isPro: false,
   },
 ];
