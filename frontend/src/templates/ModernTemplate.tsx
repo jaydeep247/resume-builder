@@ -27,7 +27,7 @@ const S: Record<string, React.CSSProperties> = {
 
   /* ── Header ──────────────────────────────────────────────────── */
   header: {
-    background: "linear-gradient(135deg,#667eea 0%,#764ba2 100%)",
+    background: "#667eea",
     padding: "36px 48px",
     display: "flex",
     justifyContent: "space-between",
@@ -168,7 +168,7 @@ const S: Record<string, React.CSSProperties> = {
   },
   skillBarFill: {
     height: "5px",
-    background: "linear-gradient(90deg,#667eea,#764ba2)",
+    background: "#667eea",
     borderRadius: "3px",
   },
 

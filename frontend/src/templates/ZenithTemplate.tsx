@@ -22,8 +22,8 @@ const initials = (name?: string) =>
 
 /* ─── Design tokens ────────────────────────────────────────────────── */
 
-const GRAD_H  = "linear-gradient(90deg,#7c3aed 0%,#2563eb 100%)";
-const GRAD_D  = "linear-gradient(135deg,#7c3aed,#2563eb)";
+const GRAD_H  = "#7c3aed";
+const GRAD_D  = "#7c3aed";
 
 const S: Record<string, React.CSSProperties> = {
   /* Root — A4, flex-col so footer can sit at bottom */
@@ -136,7 +136,6 @@ const S: Record<string, React.CSSProperties> = {
   section: {
     marginBottom: "20px",
   },
-  /* Gradient text trick — requires WebkitBackgroundClip + WebkitTextFillColor */
   sectionTitle: {
     margin: "0px 0px 10px",
     paddingBottom: "5px",
@@ -146,13 +145,9 @@ const S: Record<string, React.CSSProperties> = {
     fontWeight: 700,
     letterSpacing: "1px",
     textTransform: "uppercase" as const,
-    background: GRAD_H,
-    WebkitBackgroundClip: "text",
-    WebkitTextFillColor: "transparent",
-    /* Fallback for environments that don't support it */
     color: "#7c3aed",
     display: "inline-block",
-  } as React.CSSProperties,
+  },
   paragraph: {
     margin: "0px",
     fontSize: "12px",

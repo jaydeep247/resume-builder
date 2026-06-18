@@ -27,6 +27,7 @@ import { error as logError } from "@/lib/logger";
 import PreviewPanel from "@/components/PreviewPanel";
 import type { ResumeData, TemplateId } from "@/types/resume";
 import { SAMPLE_DATA } from "@/templates/types";
+import { usePrintResume } from "@/hooks/usePrintResume";
 
 export const Route = createFileRoute("/app/builder")({
   head: () => ({ meta: [{ title: "Resume Builder — Lumina" }] }),
@@ -446,7 +447,7 @@ function BuilderPage() {
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [saveError, setSaveError] = useState<string | null>(null);
   const [resumeData, setResumeData] = useState(SAMPLE_DATA);
-  const previewRef = useRef<HTMLDivElement | null>(null);
+  const { previewRef, handlePrint } = usePrintResume();
 
   useEffect(() => {
     const loadDraft = async () => {
@@ -1248,7 +1249,10 @@ function BuilderPage() {
         </div>
 
         <div className="p-4 border-t border-border bg-card">
-          <button className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow hover:bg-primary-dark transition-all">
+          <button
+            onClick={handlePrint}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow hover:bg-primary-dark transition-all"
+          >
             <Download className="size-4" /> Download PDF
           </button>
         </div>
