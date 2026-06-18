@@ -8,6 +8,8 @@ const env = {
   JWT_SECRET: process.env.JWT_SECRET || 'change-this-secret',
   LOG_LEVEL: process.env.LOG_LEVEL,
   SERVICE_NAME: process.env.SERVICE_NAME || 'backend',
+  REDIS_HOST: process.env.REDIS_HOST || '127.0.0.1',
+  REDIS_PORT: parseInt(process.env.REDIS_PORT, 10) || 6379,
 };
 
 module.exports = { env };

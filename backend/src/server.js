@@ -5,14 +5,19 @@ const authRoutes = require('./modules/auth/authRoutes');
 const resumeRoutes = require('./modules/resume/resumeRoutes');
 const templateRoutes = require('./modules/template/templateRoutes');
 const db = require('./config/db');
+const { connectRedis } = require('./config/redis');
 const { bootstrapDatabase } = require('./config/bootstrap');
 const logger = require('./lib/logger');
 const { env } = require('./config/env');
+const { globalLimiter } = require('./middlewares/rateLimiter');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(logger.request);
+
+// Global rate limiter — 100 requests per 15 minutes per IP
+app.use('/api', globalLimiter);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/resume', resumeRoutes);
@@ -39,7 +44,9 @@ app.use((err, req, res, next) => {
 
 const PORT = env.PORT;
 
+// Startup sequence: MongoDB → Redis → Bootstrap → Listen
 db.connect()
+  .then(() => connectRedis())
   .then(() => bootstrapDatabase())
   .then(() => {
     app.listen(PORT, () => {
@@ -47,6 +54,7 @@ db.connect()
         'NPY BACKEND STARTING - Resume API',
         `Port: ${PORT}`,
         `MongoDB: ${env.MONGODB_URI ? 'configured' : 'default local URI'}`,
+        `Redis: ${env.REDIS_HOST}:${env.REDIS_PORT}`,
         `Environment: ${env.NODE_ENV}`,
         `Service: ${env.SERVICE_NAME}`,
       ]);

@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import ClassicTemplate from "./ClassicTemplate";
+import SidebarTemplate from "./SidebarTemplate";
 import {
   AuroraTemplate,
   ExecutiveTemplate,
@@ -30,7 +31,7 @@ export interface TemplateMeta {
 
 export const TEMPLATE_REGISTRY: Record<TemplateId, ComponentType<TemplateProps>> = {
   classic: ClassicTemplate,
-  sidebar: AuroraTemplate,
+  sidebar: SidebarTemplate,
   modern: QuantumTemplate,
   minimal: MinimalTemplate,
   creative: AuroraTemplate,

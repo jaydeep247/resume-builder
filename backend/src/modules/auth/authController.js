@@ -18,8 +18,17 @@ async function login(req, res) {
   }
 }
 
+async function logout(req, res) {
+  try {
+    await authService.revokeToken(req.headers.authorization);
+    res.json({ message: 'Logged out successfully' });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+}
+
 async function me(req, res) {
   res.json({ user: req.user });
 }
 
-module.exports = { register, login, me };
+module.exports = { register, login, logout, me };
