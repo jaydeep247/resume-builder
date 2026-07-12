@@ -4,6 +4,7 @@ const cors = require('cors');
 const authRoutes = require('./modules/auth/authRoutes');
 const resumeRoutes = require('./modules/resume/resumeRoutes');
 const templateRoutes = require('./modules/template/templateRoutes');
+const aiRoutes = require('./modules/ai/aiRoutes');
 const db = require('./config/db');
 const { connectRedis } = require('./config/redis');
 const { bootstrapDatabase } = require('./config/bootstrap');
@@ -23,6 +24,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/resume', resumeRoutes);
 app.use('/api/resumes', resumeRoutes);
 app.use('/api/templates', templateRoutes);
+app.use('/api/ai', aiRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({
@@ -55,6 +57,7 @@ db.connect()
         `Port: ${PORT}`,
         `MongoDB: ${env.MONGODB_URI ? 'configured' : 'default local URI'}`,
         `Redis: ${env.REDIS_HOST}:${env.REDIS_PORT}`,
+        `AI Provider: ${env.AI_PROVIDER || 'gemini'}`,
         `Environment: ${env.NODE_ENV}`,
         `Service: ${env.SERVICE_NAME}`,
       ]);

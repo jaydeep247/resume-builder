@@ -20,6 +20,7 @@ import { Route as AppTemplatesRouteImport } from './routes/app.templates'
 import { Route as AppSubscriptionRouteImport } from './routes/app.subscription'
 import { Route as AppSettingsRouteImport } from './routes/app.settings'
 import { Route as AppResumesRouteImport } from './routes/app.resumes'
+import { Route as AppOptimizerRouteImport } from './routes/app.optimizer'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
 import { Route as AppCoverLetterRouteImport } from './routes/app.cover-letter'
 import { Route as AppBuilderRouteImport } from './routes/app.builder'
@@ -91,6 +92,11 @@ const AppSettingsRoute = AppSettingsRouteImport.update({
 const AppResumesRoute = AppResumesRouteImport.update({
   id: '/resumes',
   path: '/resumes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOptimizerRoute = AppOptimizerRouteImport.update({
+  id: '/optimizer',
+  path: '/optimizer',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
@@ -202,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/app/builder': typeof AppBuilderRoute
   '/app/cover-letter': typeof AppCoverLetterRoute
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/optimizer': typeof AppOptimizerRoute
   '/app/resumes': typeof AppResumesRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/subscription': typeof AppSubscriptionRoute
@@ -230,6 +237,7 @@ export interface FileRoutesByTo {
   '/app/builder': typeof AppBuilderRoute
   '/app/cover-letter': typeof AppCoverLetterRoute
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/optimizer': typeof AppOptimizerRoute
   '/app/resumes': typeof AppResumesRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/subscription': typeof AppSubscriptionRoute
@@ -261,6 +269,7 @@ export interface FileRoutesById {
   '/app/builder': typeof AppBuilderRoute
   '/app/cover-letter': typeof AppCoverLetterRoute
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/optimizer': typeof AppOptimizerRoute
   '/app/resumes': typeof AppResumesRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/subscription': typeof AppSubscriptionRoute
@@ -293,6 +302,7 @@ export interface FileRouteTypes {
     | '/app/builder'
     | '/app/cover-letter'
     | '/app/dashboard'
+    | '/app/optimizer'
     | '/app/resumes'
     | '/app/settings'
     | '/app/subscription'
@@ -321,6 +331,7 @@ export interface FileRouteTypes {
     | '/app/builder'
     | '/app/cover-letter'
     | '/app/dashboard'
+    | '/app/optimizer'
     | '/app/resumes'
     | '/app/settings'
     | '/app/subscription'
@@ -351,6 +362,7 @@ export interface FileRouteTypes {
     | '/app/builder'
     | '/app/cover-letter'
     | '/app/dashboard'
+    | '/app/optimizer'
     | '/app/resumes'
     | '/app/settings'
     | '/app/subscription'
@@ -444,6 +456,13 @@ declare module '@tanstack/react-router' {
       path: '/resumes'
       fullPath: '/app/resumes'
       preLoaderRoute: typeof AppResumesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/optimizer': {
+      id: '/app/optimizer'
+      path: '/optimizer'
+      fullPath: '/app/optimizer'
+      preLoaderRoute: typeof AppOptimizerRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/dashboard': {
@@ -607,6 +626,7 @@ interface AppRouteChildren {
   AppBuilderRoute: typeof AppBuilderRoute
   AppCoverLetterRoute: typeof AppCoverLetterRoute
   AppDashboardRoute: typeof AppDashboardRoute
+  AppOptimizerRoute: typeof AppOptimizerRoute
   AppResumesRoute: typeof AppResumesRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppSubscriptionRoute: typeof AppSubscriptionRoute
@@ -621,6 +641,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppBuilderRoute: AppBuilderRoute,
   AppCoverLetterRoute: AppCoverLetterRoute,
   AppDashboardRoute: AppDashboardRoute,
+  AppOptimizerRoute: AppOptimizerRoute,
   AppResumesRoute: AppResumesRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppSubscriptionRoute: AppSubscriptionRoute,

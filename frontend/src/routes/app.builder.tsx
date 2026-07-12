@@ -23,6 +23,7 @@ import {
   FileText,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth";
+import { generateSummaryAI, enhanceBulletAI } from "@/lib/ai";
 import { error as logError } from "@/lib/logger";
 import PreviewPanel from "@/components/PreviewPanel";
 import type { ResumeData, TemplateId } from "@/types/resume";
@@ -448,41 +449,83 @@ function BuilderPage() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [resumeData, setResumeData] = useState(SAMPLE_DATA);
   const { previewRef, handlePrint } = usePrintResume();
+  // AI state
+  const [generatingSummary, setGeneratingSummary] = useState(false);
+  const [summaryError, setSummaryError] = useState<string | null>(null);
+  const [enhancingBullet, setEnhancingBullet] = useState<string | null>(null);
 
-  useEffect(() => {
-    const loadDraft = async () => {
-      if (!draftId) {
-        setDraft(createEmptyDraft());
+  // ── AI handlers ──────────────────────────────────────────────────────────
+  const handleAutoGenerateSummary = async () => {
+    setGeneratingSummary(true);
+    setSummaryError(null);
+    try {
+      const { summary } = await generateSummaryAI({
+        personalInfo: draft.personalInfo,
+        workExperience: draft.workExperience,
+        education: draft.education,
+        skills: draft.skills.filter(Boolean),
+      });
+      updateSummary(summary);
+    } catch (err) {
+      setSummaryError(err instanceof Error ? err.message : "Failed to generate summary");
+    } finally {
+      setGeneratingSummary(false);
+    }
+  };
+
+  const handleEnhanceBullet = async (
+    section: keyof Draft,
+    idx: number,
+    description: string,
+    title: string,
+    company: string
+  ) => {
+    const key = `${String(section)}-${idx}`;
+    setEnhancingBullet(key);
+    try {
+      const { enhanced } = await enhanceBulletAI({ bullet: description, jobTitle: title, company });
+      updateArrayItem(section, idx, { description: enhanced });
+    } catch {
+      // fail silently — user's text stays unchanged
+    } finally {
+      setEnhancingBullet(null);
+    }
+  };
+
+  const loadDraft = async () => {
+    if (!draftId) {
+      setDraft(createEmptyDraft());
+      return;
+    }
+
+    try {
+      const res = await authFetch(`/api/resumes/${draftId}`);
+      if (res.status === 401) {
+        navigate({ to: "/login", replace: true });
         return;
       }
-
-      try {
-        const res = await authFetch(`/api/resumes/${draftId}`);
-        if (res.status === 401) {
-          navigate({ to: "/login", replace: true });
-          return;
-        }
-        if (res.ok) {
-          const data = await res.json();
-          const normalizedDraft = normalizeDraft(data);
-          setDraft(normalizedDraft);
-          setResumeData(toResumeData(normalizedDraft));
-          setResumeId(data.id || data.resumeId || data.key || draftId);
-        } else {
-          setDraft(createEmptyDraft());
-          setResumeData(SAMPLE_DATA);
-        }
-      } catch (error) {
-        logError("Failed to fetch draft", {
-          message: error instanceof Error ? error.message : String(error),
-          draftId,
-        });
+      if (res.ok) {
+        const data = await res.json();
+        const normalizedDraft = normalizeDraft(data);
+        setDraft(normalizedDraft);
+        setResumeData(toResumeData(normalizedDraft));
+        setResumeId(data.id || data.resumeId || data.key || draftId);
+      } else {
         setDraft(createEmptyDraft());
         setResumeData(SAMPLE_DATA);
       }
-    };
-    loadDraft();
-  }, [draftId, navigate]);
+    } catch (error) {
+      logError("Failed to fetch draft", {
+        message: error instanceof Error ? error.message : String(error),
+        draftId,
+      });
+      setDraft(createEmptyDraft());
+      setResumeData(SAMPLE_DATA);
+    }
+  };
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { loadDraft(); }, [draftId, navigate]);
 
   const activeSectionConfig = SECTIONS_CONFIG.find((s) => s.id === active)!;
   const sectionData = draft[active as keyof Draft];
@@ -563,9 +606,10 @@ function BuilderPage() {
   const handleAddItem = () => {
     if (!activeSectionConfig.isArray) return;
     if (!isArraySection(active as keyof Draft)) return;
+    const key = active as ArraySection;
     setDraft((prev) => ({
       ...prev,
-      [active]: [...prev[active], createArrayItem(active)],
+      [key]: [...(prev[key] as unknown[]), createArrayItem(key)],
     }));
   };
 
@@ -600,8 +644,8 @@ function BuilderPage() {
     if (!isArraySection(section)) return;
 
     setDraft((prev) => {
-      const nextItems = [...prev[section]];
-      nextItems[index] = { ...(nextItems[index] as Record<string, string>), ...patch };
+      const nextItems = [...(prev[section] as unknown[])];
+      nextItems[index] = { ...(nextItems[index] as Record<string, string>), ...patch } as typeof nextItems[number];
       return { ...prev, [section]: nextItems };
     });
 
@@ -975,14 +1019,40 @@ function BuilderPage() {
                           onChange={(value) => updateArrayItem(active, idx, { endDate: value })}
                         />
                         <div className="md:col-span-2">
-                          <TextareaField
-                            label="Description"
+                          <div className="flex items-center justify-between mb-1.5">
+                            <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              Description
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleEnhanceBullet(
+                                  active as keyof Draft,
+                                  idx,
+                                  (item as WorkExperienceItem).description,
+                                  (item as WorkExperienceItem).title,
+                                  (item as WorkExperienceItem).company
+                                )
+                              }
+                              disabled={!!(enhancingBullet) || !(item as WorkExperienceItem).description?.trim()}
+                              className="inline-flex items-center gap-1 text-[10px] font-bold text-primary bg-primary/10 hover:bg-primary/20 disabled:opacity-40 disabled:cursor-not-allowed px-2 py-0.5 rounded transition-colors"
+                            >
+                              {enhancingBullet === `${active}-${idx}` ? (
+                                <Loader2 className="size-2.5 animate-spin" />
+                              ) : (
+                                <Sparkles className="size-2.5" />
+                              )}
+                              {enhancingBullet === `${active}-${idx}` ? "Enhancing..." : "✨ Enhance"}
+                            </button>
+                          </div>
+                          <textarea
                             placeholder="Describe what you accomplished in this role..."
                             value={(item as WorkExperienceItem).description}
-                            onChange={(value) =>
-                              updateArrayItem(active, idx, { description: value })
+                            onChange={(event) =>
+                              updateArrayItem(active, idx, { description: event.target.value })
                             }
                             rows={4}
+                            className="w-full rounded-lg bg-muted/50 border border-border px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-muted-foreground/50 resize-none"
                           />
                         </div>
                       </div>
@@ -1185,10 +1255,22 @@ function BuilderPage() {
                     <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                       Professional Summary
                     </label>
-                    <button className="inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-primary/10 hover:bg-primary/15 px-2 py-1 rounded-md transition-colors">
-                      <Sparkles className="size-3" /> Auto-generate
+                    <button
+                      onClick={handleAutoGenerateSummary}
+                      disabled={generatingSummary}
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-primary/10 hover:bg-primary/15 disabled:opacity-50 disabled:cursor-not-allowed px-2 py-1 rounded-md transition-colors"
+                    >
+                      {generatingSummary ? (
+                        <Loader2 className="size-3 animate-spin" />
+                      ) : (
+                        <Sparkles className="size-3" />
+                      )}
+                      {generatingSummary ? "Generating..." : "Auto-generate"}
                     </button>
                   </div>
+                  {summaryError && (
+                    <p className="text-xs text-red-600 mb-2">{summaryError}</p>
+                  )}
                   <textarea
                     placeholder="Write a brief summary of your professional background..."
                     value={draft.summary || ""}

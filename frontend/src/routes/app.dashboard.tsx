@@ -19,6 +19,7 @@ import {
 } from "recharts";
 import { StatCard } from "@/components/StatCard";
 import { PageHeader } from "@/components/PageHeader";
+import { useTokenUsage } from "@/hooks/useTokenUsage";
 
 export const Route = createFileRoute("/app/dashboard")({
   head: () => ({ meta: [{ title: "Dashboard — Lumina" }] }),
@@ -35,6 +36,14 @@ const usage = [
 ];
 
 function DashboardPage() {
+  const { stats } = useTokenUsage();
+
+  const tokenLabel = stats
+    ? `${(stats.used / 1000).toFixed(1)}k`
+    : "…";
+
+  const tokenBar = stats ? `${Math.min(stats.percentUsed, 100)}%` : "0%";
+  const tokenBarColor = stats && stats.percentUsed >= 80 ? "bg-amber-400" : "bg-gradient-brand";
   return (
     <div className="p-6 lg:p-10 max-w-7xl mx-auto">
       <PageHeader
@@ -65,12 +74,21 @@ function DashboardPage() {
           </div>
           <p className="mt-2 text-[11px] text-muted-foreground">Above 90% of users on Pro plan</p>
         </StatCard>
-        <StatCard label="AI Tokens" value={<span className="font-mono">12.4k</span>} icon={Sparkles}>
-          <div className="flex flex-wrap gap-1">
-            <span className="px-1.5 py-0.5 rounded bg-muted border border-border text-[9px] font-mono text-muted-foreground uppercase">Llama-3</span>
-            <span className="px-1.5 py-0.5 rounded bg-muted border border-border text-[9px] font-mono text-muted-foreground uppercase">GPT-4o</span>
-            <span className="px-1.5 py-0.5 rounded bg-muted border border-border text-[9px] font-mono text-muted-foreground uppercase">Claude</span>
+        <StatCard label="AI Tokens" value={<span className="font-mono">{tokenLabel}</span>} icon={Sparkles}>
+          <div className="h-2 rounded-full bg-muted overflow-hidden">
+            <div className={`h-full ${tokenBarColor} transition-all`} style={{ width: tokenBar }} />
           </div>
+          {stats ? (
+            <p className="mt-2 text-[11px] text-muted-foreground">
+              {stats.used.toLocaleString()} / {stats.limit.toLocaleString()} tokens · {stats.plan} plan
+            </p>
+          ) : (
+            <div className="flex flex-wrap gap-1 mt-1">
+              <span className="px-1.5 py-0.5 rounded bg-muted border border-border text-[9px] font-mono text-muted-foreground uppercase">Gemini</span>
+              <span className="px-1.5 py-0.5 rounded bg-muted border border-border text-[9px] font-mono text-muted-foreground uppercase">Claude</span>
+              <span className="px-1.5 py-0.5 rounded bg-muted border border-border text-[9px] font-mono text-muted-foreground uppercase">Groq</span>
+            </div>
+          )}
         </StatCard>
         <StatCard label="Active Applications" value="12" tone="dark" icon={ArrowUpRight}>
           <p className="text-[11px] text-white/60">3 interviews scheduled this week</p>
@@ -123,9 +141,17 @@ function DashboardPage() {
           <div className="mt-4 pt-4 border-t border-border flex justify-between items-end">
             <div>
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">This month</p>
-              <p className="text-2xl font-extrabold mt-1">12,489</p>
+              <p className="text-2xl font-extrabold mt-1">{stats ? stats.used.toLocaleString() : "—"}</p>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-1 rounded-full">+34%</span>
+            {stats && (
+              <span className={`text-[11px] font-bold px-2 py-1 rounded-full ${
+                stats.percentUsed >= 80
+                  ? "bg-amber-500/10 text-amber-600"
+                  : "bg-emerald-500/10 text-emerald-600"
+              }`}>
+                {stats.remaining.toLocaleString()} remaining
+              </span>
+            )}
           </div>
         </div>
       </div>

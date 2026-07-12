@@ -45,6 +45,18 @@ services:
       LOG_PREFIX_SERVICE: ${LOG_PREFIX_SERVICE:-false}
       REDIS_HOST: ${REDIS_HOST:-redis}
       REDIS_PORT: ${REDIS_PORT:-6379}
+      # ── AI ──────────────────────────────────────────────────
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      AI_PROVIDER_ORDER: ${AI_PROVIDER_ORDER:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      AI_FREE_TOKEN_LIMIT: ${AI_FREE_TOKEN_LIMIT:-5000}
+      AI_PRO_TOKEN_LIMIT: ${AI_PRO_TOKEN_LIMIT:-20000}
+      AI_ENTERPRISE_TOKEN_LIMIT: ${AI_ENTERPRISE_TOKEN_LIMIT:-999999}
     depends_on:
       mongo:
         condition: service_healthy

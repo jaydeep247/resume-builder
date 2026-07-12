@@ -12,7 +12,7 @@ import PulseTemplate from "./PulseTemplate";
 import PrismTemplate from "./PrismTemplate";
 import ZenithTemplate from "./ZenithTemplate";
 import InfographicTemplate from "./InfographicTemplate";
-import ATSRESUMETemplate from "./ATSRESUMETemplate";
+import ATSRESUMETemplate from "./AtsresumeTemplate";
 import type { TemplateId, TemplateProps } from "@/types/resume";
 
 export type TemplateCategory =
