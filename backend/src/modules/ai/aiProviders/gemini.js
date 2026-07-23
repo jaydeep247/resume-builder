@@ -23,7 +23,7 @@ function getClient() {
   return genAI;
 }
 
-async function generate({ systemPrompt, userPrompt, maxTokens = 800 }) {
+async function generate({ systemPrompt, userPrompt, maxTokens = 800, jsonMode = false }) {
   const client = getClient();
   const prompt = `${systemPrompt}\n\n---\n\n${userPrompt}`;
   let lastError = null;
@@ -31,7 +31,11 @@ async function generate({ systemPrompt, userPrompt, maxTokens = 800 }) {
   for (const modelName of getModelCandidates()) {
     const model = client.getGenerativeModel({
       model: modelName,
-      generationConfig: { maxOutputTokens: maxTokens, temperature: 0.7 },
+      generationConfig: { 
+        maxOutputTokens: maxTokens, 
+        temperature: 0.7,
+        ...(jsonMode && { responseMimeType: 'application/json' })
+      },
     });
 
     try {

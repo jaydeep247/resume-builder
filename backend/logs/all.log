@@ -1227,3 +1227,836 @@ backend | 2026-07-12 11:00:33 [backend] warn: Rate limiter using in-memory store
 2026-07-12 07:21:58 [backend] info: Backend listening on http://localhost:4001
 2026-07-12 07:21:58 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
 2026-07-12 07:22:03 [backend] http: GET /api/health -> 200 (4ms)
+2026-07-12 07:22:34 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-12 07:22:34 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-12 07:22:35 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-12 07:22:36 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-12 07:22:36 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-12 07:22:36 [backend] info: Redis PING successful — cache layer is active
+2026-07-12 07:22:36 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-12 07:22:36 [backend] info: ====================================================================================
+2026-07-12 07:22:36 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-12 07:22:36 [backend] info: Port: 4001
+2026-07-12 07:22:36 [backend] info: MongoDB: configured
+2026-07-12 07:22:36 [backend] info: Redis: host.docker.internal:6379
+2026-07-12 07:22:36 [backend] info: AI Provider: claude
+2026-07-12 07:22:36 [backend] info: Environment: development
+2026-07-12 07:22:36 [backend] info: Service: backend
+2026-07-12 07:22:36 [backend] info: ====================================================================================
+2026-07-12 07:22:36 [backend] info: Backend listening on http://localhost:4001
+2026-07-12 07:22:36 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-12 07:22:39 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 07:22:39 [backend] http: GET /api/ai/usage -> 304 (15ms)
+2026-07-12 07:22:39 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 07:22:39 [backend] http: GET /api/ai/usage -> 304 (19ms)
+2026-07-12 07:22:52 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 07:22:52 [backend] http: GET /api/auth/me -> 304 (8ms)
+2026-07-12 07:23:01 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 07:23:16 [backend] debug: Claude generate success {"tokensUsed":1645,"model":"claude-sonnet-4-6"}
+2026-07-12 07:23:16 [backend] http: POST /api/ai/ats-check/upload -> 200 (15058ms)
+2026-07-12 07:23:28 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 07:23:28 [backend] error: Monthly AI token limit reached (6,150/5,000). Upgrade your plan to continue.
+2026-07-12 07:23:28 [backend] warn: POST /api/ai/ats-check/upload -> 429 (141ms)
+2026-07-12 15:10:06 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-12 15:10:06 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-12 15:10:07 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-12 15:10:08 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-12 15:10:08 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-12 15:10:08 [backend] info: Redis PING successful — cache layer is active
+2026-07-12 15:10:08 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-12 15:10:08 [backend] info: ====================================================================================
+2026-07-12 15:10:08 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-12 15:10:08 [backend] info: Port: 4001
+2026-07-12 15:10:08 [backend] info: MongoDB: configured
+2026-07-12 15:10:08 [backend] info: Redis: host.docker.internal:6379
+2026-07-12 15:10:08 [backend] info: AI Provider: claude
+2026-07-12 15:10:08 [backend] info: Environment: development
+2026-07-12 15:10:08 [backend] info: Service: backend
+2026-07-12 15:10:08 [backend] info: ====================================================================================
+2026-07-12 15:10:08 [backend] info: Backend listening on http://localhost:4001
+2026-07-12 15:10:08 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-12 15:10:25 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-12 15:10:25 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-12 15:10:26 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-12 15:10:26 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-12 15:10:26 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-12 15:10:26 [backend] info: Redis PING successful — cache layer is active
+2026-07-12 15:10:26 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-12 15:10:26 [backend] info: ====================================================================================
+2026-07-12 15:10:26 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-12 15:10:26 [backend] info: Port: 4001
+2026-07-12 15:10:26 [backend] info: MongoDB: configured
+2026-07-12 15:10:26 [backend] info: Redis: host.docker.internal:6379
+2026-07-12 15:10:26 [backend] info: AI Provider: claude
+2026-07-12 15:10:26 [backend] info: Environment: development
+2026-07-12 15:10:26 [backend] info: Service: backend
+2026-07-12 15:10:26 [backend] info: ====================================================================================
+2026-07-12 15:10:26 [backend] info: Backend listening on http://localhost:4001
+2026-07-12 15:10:26 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-12 15:10:51 [backend] http: GET /api/health -> 200 (4ms)
+2026-07-12 15:10:51 [backend] warn: GET /api/auth/me -> 401 (5ms)
+2026-07-12 15:10:56 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:11:01 [backend] http: GET /api/health -> 200 (2ms)
+2026-07-12 15:11:06 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:11:11 [backend] http: GET /api/health -> 200 (2ms)
+2026-07-12 15:11:16 [backend] http: GET /api/health -> 200 (2ms)
+2026-07-12 15:11:21 [backend] http: GET /api/health -> 200 (3ms)
+2026-07-12 15:11:21 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:11:21 [backend] debug: Cache MISS {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:11:21 [backend] http: GET /api/auth/me -> 304 (63ms)
+2026-07-12 15:11:21 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:11:21 [backend] http: GET /api/auth/me -> 304 (29ms)
+2026-07-12 15:11:21 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:11:24 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:11:24 [backend] http: GET /api/auth/me -> 304 (11ms)
+2026-07-12 15:11:24 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:11:24 [backend] http: GET /api/auth/me -> 304 (14ms)
+2026-07-12 15:11:24 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:11:24 [backend] http: GET /api/ai/usage -> 304 (29ms)
+2026-07-12 15:11:25 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:11:25 [backend] http: GET /api/ai/usage -> 304 (78ms)
+2026-07-12 15:11:26 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:11:31 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:11:43 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:11:44 [backend] http: GET /api/health -> 200 (2ms)
+2026-07-12 15:11:46 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:11:46 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:11:47 [backend] http: GET /api/resumes -> 200 (112ms)
+2026-07-12 15:11:47 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:11:47 [backend] http: GET /api/resumes -> 304 (96ms)
+2026-07-12 15:11:51 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:11:56 [backend] http: GET /api/health -> 200 (0ms)
+2026-07-12 15:12:01 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:12:06 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:12:11 [backend] http: GET /api/health -> 200 (0ms)
+2026-07-12 15:12:16 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:12:21 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:12:26 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:12:31 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:12:36 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-12 15:13:41 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:13:41 [backend] http: GET /api/auth/me -> 304 (11ms)
+2026-07-12 15:13:41 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:13:41 [backend] http: GET /api/resumes -> 304 (34ms)
+2026-07-12 15:13:41 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:13:41 [backend] http: GET /api/resumes -> 304 (27ms)
+2026-07-12 15:14:35 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-12 15:14:35 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-12 15:14:36 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-12 15:14:36 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-12 15:14:36 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-12 15:14:36 [backend] info: Redis PING successful — cache layer is active
+2026-07-12 15:14:36 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-12 15:14:36 [backend] info: ====================================================================================
+2026-07-12 15:14:36 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-12 15:14:36 [backend] info: Port: 4001
+2026-07-12 15:14:36 [backend] info: MongoDB: configured
+2026-07-12 15:14:36 [backend] info: Redis: host.docker.internal:6379
+2026-07-12 15:14:36 [backend] info: AI Provider: claude
+2026-07-12 15:14:36 [backend] info: Environment: development
+2026-07-12 15:14:36 [backend] info: Service: backend
+2026-07-12 15:14:36 [backend] info: ====================================================================================
+2026-07-12 15:14:36 [backend] info: Backend listening on http://localhost:4001
+2026-07-12 15:14:36 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-12 15:17:05 [backend] http: GET /api/health -> 200 (7ms)
+2026-07-12 15:17:05 [backend] http: GET /api/health -> 200 (2ms)
+2026-07-12 15:17:05 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:17:05 [backend] http: GET /api/auth/me -> 304 (13ms)
+2026-07-12 15:17:05 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:17:05 [backend] http: GET /api/auth/me -> 304 (59ms)
+2026-07-12 15:17:07 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:17:07 [backend] http: GET /api/auth/me -> 304 (9ms)
+2026-07-12 15:17:07 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:17:07 [backend] http: GET /api/auth/me -> 304 (13ms)
+2026-07-12 15:17:07 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:17:07 [backend] http: GET /api/ai/usage -> 304 (33ms)
+2026-07-12 15:17:07 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:17:07 [backend] http: GET /api/ai/usage -> 304 (24ms)
+2026-07-12 15:17:09 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:17:09 [backend] http: GET /api/resumes -> 200 (16ms)
+2026-07-12 15:17:09 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:17:09 [backend] http: GET /api/resumes -> 304 (27ms)
+2026-07-12 15:21:53 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-12 15:21:53 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-12 15:21:54 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-12 15:21:54 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-12 15:21:54 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-12 15:21:54 [backend] info: Redis PING successful — cache layer is active
+2026-07-12 15:21:54 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-12 15:21:54 [backend] info: ====================================================================================
+2026-07-12 15:21:54 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-12 15:21:54 [backend] info: Port: 4001
+2026-07-12 15:21:54 [backend] info: MongoDB: configured
+2026-07-12 15:21:54 [backend] info: Redis: host.docker.internal:6379
+2026-07-12 15:21:54 [backend] info: AI Provider: claude
+2026-07-12 15:21:54 [backend] info: Environment: development
+2026-07-12 15:21:54 [backend] info: Service: backend
+2026-07-12 15:21:54 [backend] info: ====================================================================================
+2026-07-12 15:21:54 [backend] info: Backend listening on http://localhost:4001
+2026-07-12 15:21:54 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-12 15:22:11 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:22:11 [backend] http: GET /api/auth/me -> 304 (9ms)
+2026-07-12 15:22:11 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:22:11 [backend] http: GET /api/resumes -> 200 (26ms)
+2026-07-12 15:22:11 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:22:11 [backend] http: GET /api/resumes -> 304 (23ms)
+2026-07-12 15:22:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:22:16 [backend] http: GET /api/ai/usage -> 304 (22ms)
+2026-07-12 15:22:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:22:16 [backend] http: GET /api/ai/usage -> 304 (36ms)
+2026-07-12 15:22:44 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:22:45 [backend] http: POST /api/resumes -> 201 (115ms)
+2026-07-12 15:22:45 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:22:45 [backend] http: GET /api/resumes/draft-1783869764954 -> 200 (77ms)
+2026-07-12 15:22:51 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:22:52 [backend] http: GET /api/resumes?limit=1 -> 200 (13ms)
+2026-07-12 15:22:52 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:23:04 [backend] debug: Claude generate success {"tokensUsed":1499,"model":"claude-sonnet-4-6"}
+2026-07-12 15:23:04 [backend] http: POST /api/ai/ats-check -> 200 (12781ms)
+2026-07-12 15:24:09 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-12 15:24:09 [backend] error: Monthly AI token limit reached (6,004/5,000). Upgrade your plan to continue.
+2026-07-12 15:24:09 [backend] warn: POST /api/ai/ats-check/upload -> 429 (253ms)
+2026-07-13 02:40:27 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-13 02:40:27 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-13 02:40:29 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-13 02:40:29 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-13 02:40:29 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-13 02:40:29 [backend] info: Redis PING successful — cache layer is active
+2026-07-13 02:40:29 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-13 02:40:29 [backend] info: ====================================================================================
+2026-07-13 02:40:29 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-13 02:40:29 [backend] info: Port: 4001
+2026-07-13 02:40:29 [backend] info: MongoDB: configured
+2026-07-13 02:40:29 [backend] info: Redis: host.docker.internal:6379
+2026-07-13 02:40:29 [backend] info: AI Provider: claude
+2026-07-13 02:40:29 [backend] info: Environment: development
+2026-07-13 02:40:29 [backend] info: Service: backend
+2026-07-13 02:40:29 [backend] info: ====================================================================================
+2026-07-13 02:40:29 [backend] info: Backend listening on http://localhost:4001
+2026-07-13 02:40:29 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-13 02:40:39 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-13 02:40:39 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-13 02:40:40 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-13 02:40:41 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-13 02:40:41 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-13 02:40:41 [backend] info: Redis PING successful — cache layer is active
+2026-07-13 02:40:41 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-13 02:40:41 [backend] info: ====================================================================================
+2026-07-13 02:40:41 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-13 02:40:41 [backend] info: Port: 4001
+2026-07-13 02:40:41 [backend] info: MongoDB: configured
+2026-07-13 02:40:41 [backend] info: Redis: host.docker.internal:6379
+2026-07-13 02:40:41 [backend] info: AI Provider: claude
+2026-07-13 02:40:41 [backend] info: Environment: development
+2026-07-13 02:40:41 [backend] info: Service: backend
+2026-07-13 02:40:41 [backend] info: ====================================================================================
+2026-07-13 02:40:41 [backend] info: Backend listening on http://localhost:4001
+2026-07-13 02:40:41 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-13 02:41:43 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-13 02:41:43 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-13 02:41:44 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-13 02:41:44 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-13 02:41:44 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-13 02:41:44 [backend] info: Redis PING successful — cache layer is active
+2026-07-13 02:41:44 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-13 02:41:44 [backend] info: ====================================================================================
+2026-07-13 02:41:44 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-13 02:41:44 [backend] info: Port: 4001
+2026-07-13 02:41:44 [backend] info: MongoDB: configured
+2026-07-13 02:41:44 [backend] info: Redis: host.docker.internal:6379
+2026-07-13 02:41:44 [backend] info: AI Provider: claude
+2026-07-13 02:41:44 [backend] info: Environment: development
+2026-07-13 02:41:44 [backend] info: Service: backend
+2026-07-13 02:41:44 [backend] info: ====================================================================================
+2026-07-13 02:41:44 [backend] info: Backend listening on http://localhost:4001
+2026-07-13 02:41:44 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-13 02:42:51 [backend] http: GET /api/health -> 200 (9ms)
+2026-07-13 02:42:51 [backend] debug: Cache MISS {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:42:51 [backend] http: GET /api/auth/me -> 304 (142ms)
+2026-07-13 02:42:54 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:42:54 [backend] http: GET /api/auth/me -> 304 (8ms)
+2026-07-13 02:42:54 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:42:54 [backend] http: GET /api/auth/me -> 304 (113ms)
+2026-07-13 02:42:54 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:42:54 [backend] http: GET /api/ai/usage -> 200 (262ms)
+2026-07-13 02:42:54 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:42:55 [backend] http: GET /api/ai/usage -> 304 (387ms)
+2026-07-13 02:43:06 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:43:21 [backend] debug: Claude generate success {"tokensUsed":1867,"model":"claude-sonnet-4-6"}
+2026-07-13 02:43:21 [backend] http: POST /api/ai/ats-check/upload -> 200 (15872ms)
+2026-07-13 02:45:18 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-13 02:45:18 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-13 02:45:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:45:18 [backend] http: GET /api/auth/me -> 304 (44ms)
+2026-07-13 02:45:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:45:18 [backend] http: GET /api/auth/me -> 304 (40ms)
+2026-07-13 02:45:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:45:18 [backend] http: GET /api/auth/me -> 304 (37ms)
+2026-07-13 02:45:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:45:18 [backend] http: GET /api/auth/me -> 304 (136ms)
+2026-07-13 02:45:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:45:18 [backend] http: GET /api/ai/usage -> 200 (129ms)
+2026-07-13 02:45:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:45:18 [backend] http: GET /api/ai/usage -> 304 (18ms)
+2026-07-13 02:46:46 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:46:46 [backend] http: GET /api/auth/me -> 304 (8ms)
+2026-07-13 02:46:47 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:46:47 [backend] http: GET /api/ai/usage -> 304 (212ms)
+2026-07-13 02:46:47 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:46:47 [backend] http: GET /api/ai/usage -> 304 (520ms)
+2026-07-13 02:48:35 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:48:35 [backend] http: GET /api/resumes?limit=1 -> 200 (52ms)
+2026-07-13 02:48:35 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:48:42 [backend] debug: Claude generate success {"tokensUsed":1475,"model":"claude-sonnet-4-6"}
+2026-07-13 02:48:42 [backend] http: POST /api/ai/optimize -> 200 (6954ms)
+2026-07-13 02:49:14 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:49:14 [backend] http: GET /api/resumes?limit=1 -> 304 (14ms)
+2026-07-13 02:49:14 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:49:27 [backend] debug: Claude generate success {"tokensUsed":1872,"model":"claude-sonnet-4-6"}
+2026-07-13 02:49:27 [backend] http: POST /api/ai/optimize -> 200 (13010ms)
+2026-07-13 02:50:14 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:50:14 [backend] http: GET /api/resumes?limit=1 -> 304 (14ms)
+2026-07-13 02:50:14 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:50:29 [backend] debug: Claude generate success {"tokensUsed":1804,"model":"claude-sonnet-4-6"}
+2026-07-13 02:50:29 [backend] http: POST /api/ai/optimize -> 200 (14253ms)
+2026-07-13 02:51:30 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:51:30 [backend] http: GET /api/resumes?limit=1 -> 304 (18ms)
+2026-07-13 02:51:30 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:51:41 [backend] debug: Claude generate success {"tokensUsed":1645,"model":"claude-sonnet-4-6"}
+2026-07-13 02:51:41 [backend] http: POST /api/ai/optimize -> 200 (11151ms)
+2026-07-13 02:52:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:52:48 [backend] http: GET /api/resumes?limit=1 -> 304 (22ms)
+2026-07-13 02:52:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:52:52 [backend] debug: Claude generate success {"tokensUsed":1109,"model":"claude-sonnet-4-6"}
+2026-07-13 02:52:52 [backend] http: POST /api/ai/job-match -> 200 (4270ms)
+2026-07-13 02:54:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:54:16 [backend] http: GET /api/resumes?limit=1 -> 304 (115ms)
+2026-07-13 02:54:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:54:26 [backend] debug: Claude generate success {"tokensUsed":1781,"model":"claude-sonnet-4-6"}
+2026-07-13 02:54:26 [backend] http: POST /api/ai/job-match -> 200 (10332ms)
+2026-07-13 02:55:43 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:55:43 [backend] http: GET /api/resumes?limit=1 -> 304 (11ms)
+2026-07-13 02:55:43 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:55:51 [backend] debug: Claude generate success {"tokensUsed":1144,"model":"claude-sonnet-4-6"}
+2026-07-13 02:55:51 [backend] http: POST /api/ai/job-match -> 200 (7414ms)
+2026-07-13 02:56:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:56:48 [backend] http: GET /api/resumes?limit=1 -> 304 (14ms)
+2026-07-13 02:56:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:56:54 [backend] debug: Claude generate success {"tokensUsed":440,"model":"claude-sonnet-4-6"}
+2026-07-13 02:56:54 [backend] http: POST /api/ai/cover-letter -> 200 (5497ms)
+2026-07-13 02:57:43 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:57:43 [backend] http: GET /api/resumes?limit=1 -> 304 (12ms)
+2026-07-13 02:57:43 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:57:48 [backend] debug: Claude generate success {"tokensUsed":375,"model":"claude-sonnet-4-6"}
+2026-07-13 02:57:48 [backend] http: POST /api/ai/cover-letter -> 200 (4614ms)
+2026-07-13 02:59:06 [backend] debug: Cache MISS {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:59:06 [backend] http: GET /api/ai/usage -> 200 (18ms)
+2026-07-13 02:59:06 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 02:59:06 [backend] http: GET /api/ai/usage -> 304 (33ms)
+2026-07-13 02:59:56 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 03:00:01 [backend] debug: Claude generate success {"tokensUsed":280,"model":"claude-sonnet-4-6"}
+2026-07-13 03:00:01 [backend] http: POST /api/ai/summary -> 200 (5031ms)
+2026-07-13 03:01:11 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 03:01:11 [backend] http: GET /api/ai/usage -> 200 (13ms)
+2026-07-13 03:01:11 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 03:01:11 [backend] http: GET /api/ai/usage -> 304 (23ms)
+2026-07-13 03:01:31 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 03:01:34 [backend] debug: Claude generate success {"tokensUsed":281,"model":"claude-sonnet-4-6"}
+2026-07-13 03:01:34 [backend] http: POST /api/ai/summary -> 200 (3294ms)
+2026-07-13 03:01:36 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 03:01:36 [backend] http: POST /api/resumes -> 201 (20ms)
+2026-07-13 03:01:37 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-13 03:01:37 [backend] http: GET /api/resumes/draft-1783911696948 -> 200 (39ms)
+2026-07-22 13:57:10 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-22 13:57:10 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-22 13:57:11 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-22 13:57:12 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-22 13:57:12 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-22 13:57:12 [backend] info: Redis PING successful — cache layer is active
+2026-07-22 13:57:12 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-22 13:57:12 [backend] info: ====================================================================================
+2026-07-22 13:57:12 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-22 13:57:12 [backend] info: Port: 4001
+2026-07-22 13:57:12 [backend] info: MongoDB: configured
+2026-07-22 13:57:12 [backend] info: Redis: host.docker.internal:6379
+2026-07-22 13:57:12 [backend] info: AI Provider: claude
+2026-07-22 13:57:12 [backend] info: Environment: development
+2026-07-22 13:57:12 [backend] info: Service: backend
+2026-07-22 13:57:12 [backend] info: ====================================================================================
+2026-07-22 13:57:12 [backend] info: Backend listening on http://localhost:4001
+2026-07-22 13:57:12 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-23 05:12:45 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-23 05:12:45 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-23 05:12:46 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-23 05:12:47 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-23 05:12:47 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-23 05:12:47 [backend] info: Redis PING successful — cache layer is active
+2026-07-23 05:12:47 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-23 05:12:47 [backend] info: ====================================================================================
+2026-07-23 05:12:47 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-23 05:12:47 [backend] info: Port: 4001
+2026-07-23 05:12:47 [backend] info: MongoDB: configured
+2026-07-23 05:12:47 [backend] info: Redis: host.docker.internal:6379
+2026-07-23 05:12:47 [backend] info: AI Provider: claude
+2026-07-23 05:12:47 [backend] info: Environment: development
+2026-07-23 05:12:47 [backend] info: Service: backend
+2026-07-23 05:12:47 [backend] info: ====================================================================================
+2026-07-23 05:12:47 [backend] info: Backend listening on http://localhost:4001
+2026-07-23 05:12:47 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-23 05:13:29 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-23 05:13:29 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-23 05:13:30 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-23 05:13:31 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-23 05:13:31 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-23 05:13:31 [backend] info: Redis PING successful — cache layer is active
+2026-07-23 05:13:31 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-23 05:13:31 [backend] info: ====================================================================================
+2026-07-23 05:13:31 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-23 05:13:31 [backend] info: Port: 4001
+2026-07-23 05:13:31 [backend] info: MongoDB: configured
+2026-07-23 05:13:31 [backend] info: Redis: host.docker.internal:6379
+2026-07-23 05:13:31 [backend] info: AI Provider: claude
+2026-07-23 05:13:31 [backend] info: Environment: development
+2026-07-23 05:13:31 [backend] info: Service: backend
+2026-07-23 05:13:31 [backend] info: ====================================================================================
+2026-07-23 05:13:31 [backend] info: Backend listening on http://localhost:4001
+2026-07-23 05:13:31 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-23 05:14:21 [backend] http: GET /api/health -> 200 (6ms)
+2026-07-23 05:14:21 [backend] warn: GET /api/auth/me -> 401 (5ms)
+2026-07-23 05:14:26 [backend] http: GET /api/health -> 200 (1ms)
+2026-07-23 05:14:28 [backend] http: POST /api/auth/login -> 200 (123ms)
+2026-07-23 05:14:29 [backend] debug: Cache MISS {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:14:29 [backend] http: GET /api/auth/me -> 304 (28ms)
+2026-07-23 05:14:29 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:14:29 [backend] http: GET /api/auth/me -> 304 (44ms)
+2026-07-23 05:14:30 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:14:30 [backend] http: GET /api/ai/usage -> 200 (16ms)
+2026-07-23 05:14:30 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:14:30 [backend] http: GET /api/ai/usage -> 304 (15ms)
+2026-07-23 05:14:38 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:14:38 [backend] http: GET /api/ai/usage -> 304 (11ms)
+2026-07-23 05:14:38 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:14:38 [backend] http: GET /api/ai/usage -> 304 (10ms)
+2026-07-23 05:25:35 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-23 05:25:35 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-23 05:25:36 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-23 05:25:36 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-23 05:25:36 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-23 05:25:36 [backend] info: Redis PING successful — cache layer is active
+2026-07-23 05:25:36 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-23 05:25:36 [backend] info: ====================================================================================
+2026-07-23 05:25:36 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-23 05:25:36 [backend] info: Port: 4001
+2026-07-23 05:25:36 [backend] info: MongoDB: configured
+2026-07-23 05:25:36 [backend] info: Redis: host.docker.internal:6379
+2026-07-23 05:25:36 [backend] info: AI Provider: claude
+2026-07-23 05:25:36 [backend] info: Environment: development
+2026-07-23 05:25:36 [backend] info: Service: backend
+2026-07-23 05:25:36 [backend] info: ====================================================================================
+2026-07-23 05:25:36 [backend] info: Backend listening on http://localhost:4001
+2026-07-23 05:25:36 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-23 05:25:50 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:25:50 [backend] http: GET /api/auth/me -> 304 (10ms)
+2026-07-23 05:29:37 [backend] debug: Cache MISS {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:29:37 [backend] debug: AI task 'summary' → preferred provider: claude {"order":["claude","gemini","groq"]}
+2026-07-23 05:29:40 [backend] debug: Claude generate success {"tokensUsed":280,"model":"claude-sonnet-4-6"}
+2026-07-23 05:29:40 [backend] http: POST /api/ai/summary -> 200 (3318ms)
+2026-07-23 05:30:52 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:30:52 [backend] http: GET /api/resumes?limit=1 -> 200 (66ms)
+2026-07-23 05:30:53 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:30:53 [backend] debug: AI task 'optimize' → preferred provider: groq {"order":["groq","claude","gemini"]}
+2026-07-23 05:30:54 [backend] warn: 404 {"error":{"message":"The model `meta-llama/llama-4-maverick-17b-128e-instruct` does not exist or you do not have access to it.","type":"invalid_request_error","code":"model_not_found"}}
+2026-07-23 05:30:54 [backend] warn: 404 {"error":{"message":"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.","type":"invalid_request_error","code":"model_not_found"}}
+2026-07-23 05:30:56 [backend] debug: Groq generate success {"tokensUsed":1228,"model":"llama-3.3-70b-versatile"}
+2026-07-23 05:30:56 [backend] http: POST /api/ai/optimize -> 200 (3754ms)
+2026-07-23 05:32:32 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:32:32 [backend] http: GET /api/resumes?limit=1 -> 304 (15ms)
+2026-07-23 05:32:32 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:32:32 [backend] debug: AI task 'optimize' → preferred provider: groq {"order":["groq","claude","gemini"]}
+2026-07-23 05:32:32 [backend] warn: 404 {"error":{"message":"The model `meta-llama/llama-4-maverick-17b-128e-instruct` does not exist or you do not have access to it.","type":"invalid_request_error","code":"model_not_found"}}
+2026-07-23 05:32:32 [backend] warn: 404 {"error":{"message":"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.","type":"invalid_request_error","code":"model_not_found"}}
+2026-07-23 05:32:34 [backend] debug: Groq generate success {"tokensUsed":1185,"model":"llama-3.3-70b-versatile"}
+2026-07-23 05:32:34 [backend] http: POST /api/ai/optimize -> 200 (1561ms)
+2026-07-23 05:37:00 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:37:00 [backend] http: GET /api/resumes?limit=1 -> 304 (15ms)
+2026-07-23 05:37:01 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:37:01 [backend] debug: AI task 'ats' → preferred provider: gemini {"order":["gemini","claude","groq"]}
+2026-07-23 05:37:11 [backend] debug: Gemini generate success {"tokensUsed":2926,"model":"gemini-2.5-flash"}
+2026-07-23 05:37:11 [backend] error: Unexpected end of JSON input {"preview":"{\"score\": 48, \"grade\": \"Poor\", \"percentile\": \"Bottom 1% of resumes\", \"checks\": [{\"ok\": true, \"label\": \"Standard section headings\", \"note\": \"Standard headings structure is present.\"}, {\"ok\": true, \"label\": \"Machine-readable fonts\", \"note\": \"Assumed machine-readable fonts (cannot verify from data).\"},"}
+2026-07-23 05:37:11 [backend] error: ATS check returned invalid data - please try again.
+2026-07-23 05:37:11 [backend] error: POST /api/ai/ats-check -> 502 (10567ms)
+2026-07-23 05:37:21 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:37:21 [backend] debug: AI task 'ats' → preferred provider: gemini {"order":["gemini","claude","groq"]}
+2026-07-23 05:37:33 [backend] debug: Gemini generate success {"tokensUsed":3195,"model":"gemini-2.5-flash"}
+2026-07-23 05:37:33 [backend] error: Unexpected end of JSON input {"preview":"{\n  \"score\": 78,\n  \"grade\": \"Good\",\n  \"percentile\": \"Top 30% of resumes\",\n  \"checks\": [\n    { \"ok\": true, \"label\": \"Standard section headings\", \"note\": \"All key sections are present and clearly labeled.\" },\n    { \"ok\": true, \"label\": \"Machine-readable fonts\", \""}
+2026-07-23 05:37:33 [backend] error: ATS upload check returned invalid data - please try again.
+2026-07-23 05:37:33 [backend] error: POST /api/ai/ats-check/upload -> 502 (12156ms)
+2026-07-23 05:47:42 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-23 05:47:42 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-23 05:47:43 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-23 05:47:43 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-23 05:47:43 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-23 05:47:43 [backend] info: Redis PING successful — cache layer is active
+2026-07-23 05:47:43 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-23 05:47:43 [backend] info: ====================================================================================
+2026-07-23 05:47:43 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-23 05:47:43 [backend] info: Port: 4001
+2026-07-23 05:47:43 [backend] info: MongoDB: configured
+2026-07-23 05:47:43 [backend] info: Redis: host.docker.internal:6379
+2026-07-23 05:47:43 [backend] info: AI Provider: claude
+2026-07-23 05:47:43 [backend] info: Environment: development
+2026-07-23 05:47:43 [backend] info: Service: backend
+2026-07-23 05:47:43 [backend] info: ====================================================================================
+2026-07-23 05:47:43 [backend] info: Backend listening on http://localhost:4001
+2026-07-23 05:47:43 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-23 05:47:58 [backend] debug: Cache MISS {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:47:58 [backend] http: GET /api/auth/me -> 304 (14ms)
+2026-07-23 05:48:05 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:48:05 [backend] debug: AI task 'ats' → preferred provider: gemini {"order":["gemini","claude","groq"]}
+2026-07-23 05:48:20 [backend] debug: Gemini generate success {"tokensUsed":4216,"model":"gemini-2.5-flash"}
+2026-07-23 05:48:21 [backend] http: POST /api/ai/ats-check/upload -> 200 (15733ms)
+2026-07-23 05:49:45 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 05:49:45 [backend] debug: AI task 'ats' → preferred provider: gemini {"order":["gemini","claude","groq"]}
+2026-07-23 05:50:04 [backend] debug: Gemini generate success {"tokensUsed":4777,"model":"gemini-2.5-flash"}
+2026-07-23 05:50:04 [backend] http: POST /api/ai/ats-check/upload -> 200 (18546ms)
+2026-07-23 06:43:09 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-23 06:43:09 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-23 06:43:09 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-23 06:43:10 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-23 06:43:10 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-23 06:43:10 [backend] info: Redis PING successful — cache layer is active
+2026-07-23 06:43:10 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-23 06:43:10 [backend] info: ====================================================================================
+2026-07-23 06:43:10 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-23 06:43:10 [backend] info: Port: 4001
+2026-07-23 06:43:10 [backend] info: MongoDB: configured
+2026-07-23 06:43:10 [backend] info: Redis: host.docker.internal:6379
+2026-07-23 06:43:10 [backend] info: AI Provider: claude
+2026-07-23 06:43:10 [backend] info: Environment: development
+2026-07-23 06:43:10 [backend] info: Service: backend
+2026-07-23 06:43:10 [backend] info: ====================================================================================
+2026-07-23 06:43:10 [backend] info: Backend listening on http://localhost:4001
+2026-07-23 06:43:10 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-23 06:43:42 [backend] debug: Cache MISS {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:43:42 [backend] http: GET /api/auth/me -> 304 (17ms)
+2026-07-23 06:43:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:43:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:43:48 [backend] http: GET /api/resumes -> 200 (25ms)
+2026-07-23 06:43:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:43:48 [backend] http: GET /api/ai/usage -> 200 (29ms)
+2026-07-23 06:43:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:43:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:43:48 [backend] http: GET /api/ai/usage -> 304 (16ms)
+2026-07-23 06:43:48 [backend] http: GET /api/resumes -> 304 (19ms)
+2026-07-23 06:43:48 [backend] http: GET /api/ai/history?limit=4 -> 200 (88ms)
+2026-07-23 06:43:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:43:48 [backend] http: GET /api/ai/history?limit=4 -> 304 (34ms)
+2026-07-23 06:44:29 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:44:29 [backend] http: GET /api/resumes -> 304 (16ms)
+2026-07-23 06:44:29 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:44:29 [backend] http: GET /api/resumes -> 304 (15ms)
+2026-07-23 06:45:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:45:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:45:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:45:16 [backend] http: GET /api/ai/usage -> 304 (14ms)
+2026-07-23 06:45:16 [backend] http: GET /api/resumes -> 304 (15ms)
+2026-07-23 06:45:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:45:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:45:16 [backend] http: GET /api/ai/usage -> 304 (11ms)
+2026-07-23 06:45:16 [backend] http: GET /api/resumes -> 304 (12ms)
+2026-07-23 06:45:16 [backend] http: GET /api/ai/history?limit=4 -> 304 (41ms)
+2026-07-23 06:45:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:45:16 [backend] http: GET /api/ai/history?limit=4 -> 304 (17ms)
+2026-07-23 06:47:09 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:47:09 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:47:09 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:47:09 [backend] http: GET /api/ai/usage -> 304 (16ms)
+2026-07-23 06:47:09 [backend] http: GET /api/resumes -> 304 (16ms)
+2026-07-23 06:47:09 [backend] http: GET /api/ai/history?limit=4 -> 304 (19ms)
+2026-07-23 06:47:09 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:47:09 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:47:09 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:47:09 [backend] http: GET /api/ai/usage -> 304 (27ms)
+2026-07-23 06:47:09 [backend] http: GET /api/resumes -> 304 (27ms)
+2026-07-23 06:47:09 [backend] http: GET /api/ai/history?limit=4 -> 304 (28ms)
+2026-07-23 06:47:47 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:47:47 [backend] http: GET /api/resumes -> 304 (12ms)
+2026-07-23 06:47:47 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:47:47 [backend] http: GET /api/resumes -> 304 (11ms)
+2026-07-23 06:48:01 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:01 [backend] debug: AI task 'summary' → preferred provider: claude {"order":["claude","gemini","groq"]}
+2026-07-23 06:48:08 [backend] debug: Claude generate success {"tokensUsed":273,"model":"claude-sonnet-4-6"}
+2026-07-23 06:48:08 [backend] http: POST /api/ai/summary -> 200 (7767ms)
+2026-07-23 06:48:13 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:13 [backend] http: POST /api/resumes -> 201 (13ms)
+2026-07-23 06:48:13 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:13 [backend] http: GET /api/resumes/draft-1784789293384 -> 200 (16ms)
+2026-07-23 06:48:15 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:15 [backend] http: GET /api/resumes -> 200 (15ms)
+2026-07-23 06:48:15 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:15 [backend] http: GET /api/ai/usage -> 200 (14ms)
+2026-07-23 06:48:15 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:15 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:15 [backend] http: GET /api/resumes -> 304 (17ms)
+2026-07-23 06:48:15 [backend] http: GET /api/ai/history?limit=4 -> 200 (15ms)
+2026-07-23 06:48:15 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:15 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:15 [backend] http: GET /api/ai/usage -> 304 (19ms)
+2026-07-23 06:48:15 [backend] http: GET /api/ai/history?limit=4 -> 304 (13ms)
+2026-07-23 06:48:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:48 [backend] http: GET /api/resumes?limit=1 -> 200 (10ms)
+2026-07-23 06:48:48 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:48:48 [backend] debug: AI task 'cover-letter' → preferred provider: claude {"order":["claude","gemini","groq"]}
+2026-07-23 06:48:54 [backend] debug: Claude generate success {"tokensUsed":404,"model":"claude-sonnet-4-6"}
+2026-07-23 06:48:54 [backend] http: POST /api/ai/cover-letter -> 200 (5823ms)
+2026-07-23 06:49:25 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:49:25 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:49:25 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:49:25 [backend] http: GET /api/ai/usage -> 200 (15ms)
+2026-07-23 06:49:25 [backend] http: GET /api/resumes -> 304 (16ms)
+2026-07-23 06:49:25 [backend] http: GET /api/ai/history?limit=4 -> 200 (16ms)
+2026-07-23 06:49:25 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:49:25 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:49:25 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:49:25 [backend] http: GET /api/ai/usage -> 304 (13ms)
+2026-07-23 06:49:25 [backend] http: GET /api/resumes -> 304 (12ms)
+2026-07-23 06:49:25 [backend] http: GET /api/ai/history?limit=4 -> 304 (13ms)
+2026-07-23 06:50:13 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:13 [backend] http: GET /api/resumes/default -> 200 (13ms)
+2026-07-23 06:50:13 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:13 [backend] http: GET /api/resumes/default -> 304 (12ms)
+2026-07-23 06:50:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:18 [backend] http: GET /api/ai/usage -> 304 (10ms)
+2026-07-23 06:50:18 [backend] http: GET /api/resumes -> 304 (10ms)
+2026-07-23 06:50:18 [backend] http: GET /api/ai/history?limit=4 -> 304 (13ms)
+2026-07-23 06:50:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:18 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:18 [backend] http: GET /api/ai/usage -> 304 (15ms)
+2026-07-23 06:50:18 [backend] http: GET /api/resumes -> 304 (14ms)
+2026-07-23 06:50:18 [backend] http: GET /api/ai/history?limit=4 -> 304 (15ms)
+2026-07-23 06:50:21 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:21 [backend] http: GET /api/resumes -> 304 (9ms)
+2026-07-23 06:50:21 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:50:21 [backend] http: GET /api/resumes -> 304 (12ms)
+2026-07-23 06:59:43 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-23 06:59:43 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-23 06:59:44 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-23 06:59:44 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-23 06:59:44 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-23 06:59:44 [backend] info: Redis PING successful — cache layer is active
+2026-07-23 06:59:44 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-23 06:59:44 [backend] info: ====================================================================================
+2026-07-23 06:59:44 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-23 06:59:44 [backend] info: Port: 4001
+2026-07-23 06:59:44 [backend] info: MongoDB: configured
+2026-07-23 06:59:44 [backend] info: Redis: host.docker.internal:6379
+2026-07-23 06:59:44 [backend] info: AI Provider: claude
+2026-07-23 06:59:44 [backend] info: Environment: development
+2026-07-23 06:59:44 [backend] info: Service: backend
+2026-07-23 06:59:44 [backend] info: ====================================================================================
+2026-07-23 06:59:44 [backend] info: Backend listening on http://localhost:4001
+2026-07-23 06:59:44 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-23 06:59:51 [backend] debug: Cache MISS {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:59:51 [backend] http: GET /api/resumes -> 200 (25ms)
+2026-07-23 06:59:51 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 06:59:51 [backend] http: GET /api/resumes -> 304 (15ms)
+2026-07-23 07:00:03 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:03 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:03 [backend] http: GET /api/resumes -> 304 (35ms)
+2026-07-23 07:00:03 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:03 [backend] http: GET /api/ai/usage -> 304 (41ms)
+2026-07-23 07:00:03 [backend] http: GET /api/ai/history?limit=4 -> 304 (38ms)
+2026-07-23 07:00:03 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:03 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:03 [backend] http: GET /api/resumes -> 304 (16ms)
+2026-07-23 07:00:03 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:03 [backend] http: GET /api/ai/usage -> 304 (17ms)
+2026-07-23 07:00:03 [backend] http: GET /api/ai/history?limit=4 -> 304 (17ms)
+2026-07-23 07:00:22 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:22 [backend] http: GET /api/auth/me -> 304 (5ms)
+2026-07-23 07:00:22 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:22 [backend] http: GET /api/resumes -> 304 (22ms)
+2026-07-23 07:00:22 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:22 [backend] http: GET /api/resumes -> 304 (21ms)
+2026-07-23 07:00:31 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:31 [backend] http: GET /api/resumes/default -> 200 (31ms)
+2026-07-23 07:00:31 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:31 [backend] http: GET /api/resumes/default -> 304 (15ms)
+2026-07-23 07:00:46 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:00:46 [backend] debug: AI task 'summary' → preferred provider: claude {"order":["claude","gemini","groq"]}
+2026-07-23 07:00:50 [backend] debug: Claude generate success {"tokensUsed":270,"model":"claude-sonnet-4-6"}
+2026-07-23 07:00:50 [backend] http: POST /api/ai/summary -> 200 (3947ms)
+2026-07-23 07:01:21 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:21 [backend] debug: AI task 'summary' → preferred provider: claude {"order":["claude","gemini","groq"]}
+2026-07-23 07:01:25 [backend] debug: Claude generate success {"tokensUsed":283,"model":"claude-sonnet-4-6"}
+2026-07-23 07:01:25 [backend] http: POST /api/ai/summary -> 200 (4494ms)
+2026-07-23 07:01:27 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:27 [backend] http: POST /api/resumes -> 201 (19ms)
+2026-07-23 07:01:27 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:27 [backend] http: GET /api/resumes/draft-1784790087575 -> 200 (10ms)
+2026-07-23 07:01:33 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:33 [backend] http: GET /api/resumes -> 200 (35ms)
+2026-07-23 07:01:33 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:33 [backend] http: GET /api/resumes -> 304 (14ms)
+2026-07-23 07:01:45 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:45 [backend] http: POST /api/resumes/draft-1784790087575/duplicate -> 201 (12ms)
+2026-07-23 07:01:46 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:46 [backend] http: POST /api/resumes/draft-1784790105103/duplicate -> 201 (11ms)
+2026-07-23 07:01:51 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:51 [backend] http: DELETE /api/resumes/draft-1784790106677 -> 200 (59ms)
+2026-07-23 07:01:54 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:54 [backend] http: DELETE /api/resumes/draft-1784790105103 -> 200 (14ms)
+2026-07-23 07:01:56 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:56 [backend] http: GET /api/resumes/draft-1784790087575 -> 304 (16ms)
+2026-07-23 07:01:56 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:01:56 [backend] http: GET /api/resumes/draft-1784790087575 -> 304 (9ms)
+2026-07-23 07:02:08 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:02:08 [backend] http: GET /api/resumes -> 304 (11ms)
+2026-07-23 07:02:08 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:02:08 [backend] http: GET /api/resumes -> 304 (11ms)
+2026-07-23 07:08:29 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-23 07:08:29 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-23 07:08:30 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-23 07:08:30 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-23 07:08:30 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-23 07:08:30 [backend] info: Redis PING successful — cache layer is active
+2026-07-23 07:08:30 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-23 07:08:30 [backend] info: ====================================================================================
+2026-07-23 07:08:30 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-23 07:08:30 [backend] info: Port: 4001
+2026-07-23 07:08:30 [backend] info: MongoDB: configured
+2026-07-23 07:08:30 [backend] info: Redis: host.docker.internal:6379
+2026-07-23 07:08:30 [backend] info: AI Provider: claude
+2026-07-23 07:08:30 [backend] info: Environment: development
+2026-07-23 07:08:30 [backend] info: Service: backend
+2026-07-23 07:08:30 [backend] info: ====================================================================================
+2026-07-23 07:08:30 [backend] info: Backend listening on http://localhost:4001
+2026-07-23 07:08:30 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-23 07:08:45 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:08:45 [backend] http: GET /api/auth/me -> 304 (10ms)
+2026-07-23 07:08:45 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:08:45 [backend] http: GET /api/resumes -> 200 (27ms)
+2026-07-23 07:08:45 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:08:45 [backend] http: GET /api/resumes -> 304 (20ms)
+2026-07-23 07:09:17 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:09:17 [backend] http: GET /api/resumes/default -> 200 (13ms)
+2026-07-23 07:09:17 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:09:17 [backend] http: GET /api/resumes/default -> 304 (11ms)
+2026-07-23 07:19:57 [backend] warn: Redis connection closed
+2026-07-23 07:20:15 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-23 07:20:15 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-23 07:20:16 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-23 07:20:16 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-23 07:20:16 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-23 07:20:16 [backend] info: Redis PING successful — cache layer is active
+2026-07-23 07:20:16 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-23 07:20:16 [backend] info: ====================================================================================
+2026-07-23 07:20:16 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-23 07:20:16 [backend] info: Port: 4001
+2026-07-23 07:20:16 [backend] info: MongoDB: configured
+2026-07-23 07:20:16 [backend] info: Redis: host.docker.internal:6379
+2026-07-23 07:20:16 [backend] info: AI Provider: claude
+2026-07-23 07:20:16 [backend] info: Environment: development
+2026-07-23 07:20:16 [backend] info: Service: backend
+2026-07-23 07:20:16 [backend] info: ====================================================================================
+2026-07-23 07:20:16 [backend] info: Backend listening on http://localhost:4001
+2026-07-23 07:20:16 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}
+2026-07-23 07:20:26 [backend] debug: Cache MISS {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:26 [backend] http: GET /api/resumes -> 200 (28ms)
+2026-07-23 07:20:26 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:26 [backend] http: GET /api/resumes -> 304 (16ms)
+2026-07-23 07:20:37 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:37 [backend] http: GET /api/auth/me -> 304 (5ms)
+2026-07-23 07:20:37 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:37 [backend] http: GET /api/resumes/default -> 200 (12ms)
+2026-07-23 07:20:37 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:37 [backend] http: GET /api/resumes/default -> 304 (10ms)
+2026-07-23 07:20:41 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:41 [backend] http: GET /api/resumes -> 304 (11ms)
+2026-07-23 07:20:41 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:41 [backend] http: GET /api/resumes -> 304 (13ms)
+2026-07-23 07:20:43 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:43 [backend] http: GET /api/resumes/default -> 304 (9ms)
+2026-07-23 07:20:43 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:43 [backend] http: GET /api/resumes/default -> 304 (13ms)
+2026-07-23 07:20:52 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:52 [backend] http: GET /api/resumes -> 304 (11ms)
+2026-07-23 07:20:52 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:52 [backend] http: GET /api/resumes -> 304 (12ms)
+2026-07-23 07:20:55 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:55 [backend] http: GET /api/resumes/draft-1784790087575 -> 304 (15ms)
+2026-07-23 07:20:55 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:20:55 [backend] http: GET /api/resumes/draft-1784790087575 -> 304 (13ms)
+2026-07-23 07:21:44 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:21:44 [backend] http: GET /api/resumes -> 304 (13ms)
+2026-07-23 07:21:44 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:21:44 [backend] http: GET /api/resumes -> 304 (10ms)
+2026-07-23 07:21:50 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:21:50 [backend] http: DELETE /api/resumes/default -> 200 (17ms)
+2026-07-23 07:21:52 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:21:52 [backend] http: DELETE /api/resumes/draft-1784790087575 -> 200 (13ms)
+2026-07-23 07:21:56 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:21:56 [backend] http: DELETE /api/resumes/draft-1784789293384 -> 200 (10ms)
+2026-07-23 07:21:59 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:21:59 [backend] http: DELETE /api/resumes/draft-1783911696948 -> 200 (13ms)
+2026-07-23 07:22:04 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:22:04 [backend] http: POST /api/resumes -> 201 (16ms)
+2026-07-23 07:22:04 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:22:04 [backend] http: GET /api/resumes/draft-1784791324047 -> 200 (21ms)
+2026-07-23 07:22:04 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:22:04 [backend] http: GET /api/resumes/draft-1784791324047 -> 304 (72ms)
+2026-07-23 07:22:25 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:22:25 [backend] debug: AI task 'summary' → preferred provider: claude {"order":["claude","gemini","groq"]}
+2026-07-23 07:22:30 [backend] debug: Claude generate success {"tokensUsed":282,"model":"claude-sonnet-4-6"}
+2026-07-23 07:22:30 [backend] http: POST /api/ai/summary -> 200 (5002ms)
+2026-07-23 07:28:34 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:28:34 [backend] http: POST /api/resumes -> 201 (12ms)
+2026-07-23 07:28:34 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:28:34 [backend] http: GET /api/resumes/draft-1784791714314 -> 200 (13ms)
+2026-07-23 07:28:40 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:28:40 [backend] http: GET /api/resumes -> 200 (10ms)
+2026-07-23 07:28:40 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:28:40 [backend] http: GET /api/resumes -> 304 (11ms)
+2026-07-23 07:28:45 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:28:45 [backend] http: GET /api/resumes/draft-1784791714314 -> 304 (13ms)
+2026-07-23 07:28:45 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:28:45 [backend] http: GET /api/resumes/draft-1784791714314 -> 304 (13ms)
+2026-07-23 07:28:52 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:28:52 [backend] http: GET /api/resumes -> 304 (10ms)
+2026-07-23 07:28:52 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:28:52 [backend] http: GET /api/resumes -> 304 (13ms)
+2026-07-23 07:29:16 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:29:16 [backend] http: PUT /api/resumes/draft-1784791714314 -> 200 (28ms)
+2026-07-23 07:29:22 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:29:22 [backend] http: GET /api/resumes/draft-1784791714314 -> 200 (11ms)
+2026-07-23 07:29:22 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:29:22 [backend] http: GET /api/resumes/draft-1784791714314 -> 304 (10ms)
+2026-07-23 07:29:37 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:29:37 [backend] http: GET /api/resumes?limit=1 -> 200 (11ms)
+2026-07-23 07:29:37 [backend] debug: Cache HIT {"key":"cache:user:6a1154d622787286d6084283"}
+2026-07-23 07:29:37 [backend] debug: AI task 'ats' → preferred provider: gemini {"order":["gemini","claude","groq"]}
+2026-07-23 07:29:56 [backend] debug: Gemini generate success {"tokensUsed":5181,"model":"gemini-2.5-flash"}
+2026-07-23 07:29:56 [backend] error: Unexpected token } in JSON at position 761 {"preview":"```json\n{\n  \"score\": 58,\n  \"grade\": \"Needs Work\",\n  \"percentile\": \"Bottom 30% of resumes\",\n  \"checks\": [\n    { \"ok\": true, \"label\": \"Standard section headings\", \"note\": \"All standard sections are present and clearly named.\" },\n    { \"ok\": true, \"label\": \"Machine-readable fonts\", \"note\": \"Assumed sta"}
+2026-07-23 07:29:56 [backend] error: ATS check returned invalid data - please try again.
+2026-07-23 07:29:56 [backend] error: POST /api/ai/ats-check -> 502 (18904ms)
+2026-07-23 07:37:17 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:global:"}
+2026-07-23 07:37:17 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:auth:"}
+2026-07-23 07:37:18 [backend] warn: Rate limiter using in-memory store (Redis unavailable) {"keyPrefix":"rl:ai:"}
+2026-07-23 07:37:18 [backend] info: Connected to MongoDB {"uri":"mongodb://host.docker.internal:27017/resume-builder","dbName":"resume-builder"}
+2026-07-23 07:37:18 [backend] info: Connected to Redis {"host":"host.docker.internal","port":6379}
+2026-07-23 07:37:18 [backend] info: Redis PING successful — cache layer is active
+2026-07-23 07:37:18 [backend] info: Database bootstrap complete {"collections":["resumes","templates"]}
+2026-07-23 07:37:18 [backend] info: ====================================================================================
+2026-07-23 07:37:18 [backend] info: NPY BACKEND STARTING - Resume API
+2026-07-23 07:37:18 [backend] info: Port: 4001
+2026-07-23 07:37:18 [backend] info: MongoDB: configured
+2026-07-23 07:37:18 [backend] info: Redis: host.docker.internal:6379
+2026-07-23 07:37:18 [backend] info: AI Provider: claude
+2026-07-23 07:37:18 [backend] info: Environment: development
+2026-07-23 07:37:18 [backend] info: Service: backend
+2026-07-23 07:37:18 [backend] info: ====================================================================================
+2026-07-23 07:37:18 [backend] info: Backend listening on http://localhost:4001
+2026-07-23 07:37:18 [backend] info: Environment ready {"nodeEnv":"development","port":"4001"}

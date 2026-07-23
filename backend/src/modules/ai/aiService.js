@@ -151,7 +151,7 @@ Write a professional resume summary.`;
 
   const t0 = Date.now();
   try {
-    const result = await ai.generate({ systemPrompt, userPrompt, maxTokens: 200 });
+    const result = await ai.generateFor('summary', { systemPrompt, userPrompt, maxTokens: 200 });
     saveLog({ userId, action: 'summary', input: { personalInfo, skills }, output: result.text, tokensUsed: result.tokensUsed, durationMs: Date.now() - t0, provider: result.provider, model: result.model });
     return result;
   } catch (err) {
@@ -195,7 +195,7 @@ Rewrite as a powerful achievement statement.`;
 
   const t0 = Date.now();
   try {
-    const result = await ai.generate({ systemPrompt, userPrompt, maxTokens: 150 });
+    const result = await ai.generateFor('bullet', { systemPrompt, userPrompt, maxTokens: 150 });
     saveLog({ userId, action: 'bullet-enhance', input: { bullet, jobTitle, company }, output: result.text, tokensUsed: result.tokensUsed, durationMs: Date.now() - t0, provider: result.provider, model: result.model });
     return result;
   } catch (err) {
@@ -248,7 +248,7 @@ Return compact JSON only. Keep notes and improvements concise.`;
 
   const t0 = Date.now();
   try {
-    const result = await ai.generate({ systemPrompt, userPrompt, maxTokens: 2200 });
+    const result = await ai.generateFor('ats', { systemPrompt, userPrompt, maxTokens: 4000, jsonMode: true });
     saveLog({ userId, action: 'ats-check', input: { jobDescription, resumeData }, output: result.text, tokensUsed: result.tokensUsed, durationMs: Date.now() - t0, provider: result.provider, model: result.model });
     return result;
   } catch (err) {
@@ -297,7 +297,7 @@ Return JSON only.`;
 
   const t0 = Date.now();
   try {
-    const result = await ai.generate({ systemPrompt, userPrompt, maxTokens: 1500 });
+    const result = await ai.generateFor('job-match', { systemPrompt, userPrompt, maxTokens: 3000 });
     saveLog({ userId, action: 'job-match', input: { jobDescription, resumeData }, output: result.text, tokensUsed: result.tokensUsed, durationMs: Date.now() - t0, provider: result.provider, model: result.model });
     return result;
   } catch (err) {
@@ -343,7 +343,7 @@ Write the cover letter body.`;
 
   const t0 = Date.now();
   try {
-    const result = await ai.generate({ systemPrompt, userPrompt, maxTokens: 600 });
+    const result = await ai.generateFor('cover-letter', { systemPrompt, userPrompt, maxTokens: 600 });
     saveLog({ userId, action: 'cover-letter', input: { targetRole, targetCompany, tone, hiringManager }, output: result.text, tokensUsed: result.tokensUsed, durationMs: Date.now() - t0, provider: result.provider, model: result.model });
     return result;
   } catch (err) {
@@ -395,7 +395,7 @@ Return JSON only.`;
 
   const t0 = Date.now();
   try {
-    const result = await ai.generate({ systemPrompt, userPrompt, maxTokens: 2000 });
+    const result = await ai.generateFor('optimize', { systemPrompt, userPrompt, maxTokens: 4000 });
     saveLog({ userId, action: 'optimize', input: { jobDescription, resumeData, seniority }, output: result.text, tokensUsed: result.tokensUsed, durationMs: Date.now() - t0, provider: result.provider, model: result.model });
     return result;
   } catch (err) {

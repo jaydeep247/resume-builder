@@ -88,6 +88,28 @@ async function updateResume(req, res) {
   }
 }
 
+async function deleteResume(req, res) {
+  try {
+    const { id } = req.params;
+    const deleted = await resumeService.deleteByKey(id);
+    if (!deleted) return res.status(404).json({ error: 'Resume not found' });
+    res.json({ success: true, id });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
+
+async function duplicateResume(req, res) {
+  try {
+    const { id } = req.params;
+    const copy = await resumeService.duplicateDraft(id);
+    if (!copy) return res.status(404).json({ error: 'Resume not found' });
+    res.status(201).json(copy);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
+
 async function getSection(req, res) {
   try {
     const { section } = req.params;
@@ -120,4 +142,6 @@ module.exports = {
   listResumes,
   updateDraft,
   updateResume,
+  deleteResume,
+  duplicateResume,
 };

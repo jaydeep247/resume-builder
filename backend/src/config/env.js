@@ -21,8 +21,18 @@ const env = {
   // ── AI Provider ────────────────────────────────────────
   // Set AI_PROVIDER in root .env to: gemini | claude | groq
   // Optional AI_PROVIDER_ORDER can be comma-separated, e.g. claude,gemini,groq
-  AI_PROVIDER:      process.env.AI_PROVIDER      || 'gemini',
+  AI_PROVIDER:       process.env.AI_PROVIDER       || 'gemini',
   AI_PROVIDER_ORDER: process.env.AI_PROVIDER_ORDER || '',
+
+  // ── Per-task provider overrides (optional) ─────────────
+  // Override which provider handles each task. Values: claude | gemini | groq
+  // Defaults: writing tasks → claude, analysis tasks → gemini, bulk tasks → groq
+  AI_TASK_SUMMARY:      process.env.AI_TASK_SUMMARY      || 'claude',
+  AI_TASK_BULLET:       process.env.AI_TASK_BULLET        || 'claude',
+  AI_TASK_COVER_LETTER: process.env.AI_TASK_COVER_LETTER  || 'claude',
+  AI_TASK_ATS:          process.env.AI_TASK_ATS           || 'gemini',
+  AI_TASK_JOB_MATCH:    process.env.AI_TASK_JOB_MATCH     || 'gemini',
+  AI_TASK_OPTIMIZE:     process.env.AI_TASK_OPTIMIZE      || 'groq',
 
   // Google Gemini
   GEMINI_API_KEY:   process.env.GEMINI_API_KEY   || '',

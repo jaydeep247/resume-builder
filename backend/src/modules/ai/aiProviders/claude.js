@@ -23,7 +23,7 @@ function getClient() {
   return client;
 }
 
-async function generate({ systemPrompt, userPrompt, maxTokens = 800 }) {
+async function generate({ systemPrompt, userPrompt, maxTokens = 800, jsonMode = false }) {
   const anthropic = getClient();
   const models = getModelCandidates();
   let lastError = null;

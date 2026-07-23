@@ -3,19 +3,6 @@ const AILog     = require('./aiLogModel');
 const logger    = require('../../lib/logger');
 const { parseResumeUpload } = require('./resumeUploadParser');
 
-// ─── Helper: parse JSON from AI text ─────────────────────────────────────────
-
-function parseJsonResponse(text, label) {
-  try {
-    const match = text.match(/\{[\s\S]*\}/);
-    return JSON.parse(match?.[0] || text);
-  } catch {
-    logger.error(`${label}: AI returned non-JSON`, { preview: text.slice(0, 200) });
-    const err = new Error(`${label} returned invalid data — please try again.`);
-    err.status = 502;
-    throw err;
-  }
-}
 
 // ─── GET /api/ai/usage ────────────────────────────────────────────────────────
 
@@ -58,22 +45,56 @@ function extractBalancedJsonObject(text) {
     if (depth === 0) return source.slice(start, i + 1);
   }
 
+  // JSON was truncated — try to repair by closing open brackets
   return source.slice(start);
 }
 
+function repairTruncatedJson(raw) {
+  // Close any unclosed string, then close open arrays and objects
+  let s = raw.trimEnd();
+  // Remove trailing comma before closing
+  s = s.replace(/,\s*$/, '');
+  // Count unmatched brackets
+  const stack = [];
+  let inString = false;
+  let escaped = false;
+  for (const ch of s) {
+    if (escaped) { escaped = false; continue; }
+    if (ch === '\\') { escaped = true; continue; }
+    if (ch === '"') { inString = !inString; continue; }
+    if (inString) continue;
+    if (ch === '{' || ch === '[') stack.push(ch);
+    if (ch === '}' || ch === ']') stack.pop();
+  }
+  if (inString) s += '"';
+  while (stack.length) {
+    const open = stack.pop();
+    s += open === '{' ? '}' : ']';
+  }
+  return s;
+}
+
 function parseJsonResponse(text, label) {
+  const extracted = extractBalancedJsonObject(text);
+  // First attempt: parse as-is
   try {
-    return JSON.parse(extractBalancedJsonObject(text));
-  } catch (parseErr) {
-    logger.error(`${label}: AI returned non-JSON`, {
-      message: parseErr.message,
-      preview: String(text || '').slice(0, 300),
-    });
-    const err = new Error(`${label} returned invalid data - please try again.`);
-    err.status = 502;
-    throw err;
+    return JSON.parse(extracted);
+  } catch (_) {
+    // Second attempt: repair truncation
+    try {
+      return JSON.parse(repairTruncatedJson(extracted));
+    } catch (parseErr) {
+      logger.error(`${label}: AI returned non-JSON`, {
+        message: parseErr.message,
+        preview: String(text || '').slice(0, 300),
+      });
+      const err = new Error(`${label} returned invalid data - please try again.`);
+      err.status = 502;
+      throw err;
+    }
   }
 }
+
 
 async function getTokenUsage(req, res) {
   try {

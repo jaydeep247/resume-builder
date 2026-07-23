@@ -7,10 +7,38 @@ const providers = {
   groq:   require('./groq'),
 };
 
+// ─── Task → Provider mapping ──────────────────────────────────────────────────
+// Each task type has a preferred provider, read from env (with smart defaults).
+// Fallback: if the preferred provider fails or is unconfigured, tries the others.
+
+const TASK_PROVIDER_MAP = {
+  summary:      () => env.AI_TASK_SUMMARY,
+  bullet:       () => env.AI_TASK_BULLET,
+  'cover-letter': () => env.AI_TASK_COVER_LETTER,
+  ats:          () => env.AI_TASK_ATS,
+  'job-match':  () => env.AI_TASK_JOB_MATCH,
+  optimize:     () => env.AI_TASK_OPTIMIZE,
+};
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+
 function uniq(values) {
   return [...new Set(values.filter(Boolean))];
 }
 
+/**
+ * Build an ordered list of providers to try for a given task.
+ * Priority: task-preferred → then the remaining two in alphabetical order.
+ */
+function getProviderOrderForTask(taskType) {
+  const preferred = TASK_PROVIDER_MAP[taskType]?.()?.toLowerCase?.();
+  const all = ['claude', 'gemini', 'groq'];
+  const rest = all.filter((p) => p !== preferred);
+  const ordered = preferred ? [preferred, ...rest] : all;
+  return ordered.filter((name) => providers[name]);
+}
+
+/** Legacy fallback order used by the generic generate() function. */
 function getProviderOrder() {
   const configuredOrder = env.AI_PROVIDER_ORDER
     ? env.AI_PROVIDER_ORDER.split(',').map((name) => name.trim().toLowerCase())
@@ -40,14 +68,17 @@ function isProviderFallbackError(err) {
   );
 }
 
-async function generate(options) {
+// ─── Core generate logic ──────────────────────────────────────────────────────
+
+async function tryProviders(providerOrder, options) {
   const errors = [];
 
-  for (const providerName of getProviderOrder()) {
+  for (const providerName of providerOrder) {
     const provider = providers[providerName];
 
     if (!provider.isConfigured()) {
       errors.push(`${providerName}: missing API key`);
+      logger.debug(`AI provider ${providerName} skipped — API key not configured`);
       continue;
     }
 
@@ -76,7 +107,32 @@ async function generate(options) {
   throw err;
 }
 
+/**
+ * Task-aware generate — routes to the best provider for the given task type,
+ * with automatic fallback to the others.
+ *
+ * @param {string} taskType  One of: summary | bullet | cover-letter | ats | job-match | optimize
+ * @param {object} options   { systemPrompt, userPrompt, maxTokens }
+ */
+async function generateFor(taskType, options) {
+  const order = getProviderOrderForTask(taskType);
+  const preferred = order[0];
+
+  logger.debug(`AI task '${taskType}' → preferred provider: ${preferred}`, { order });
+  return tryProviders(order, options);
+}
+
+/**
+ * Generic generate — uses the legacy AI_PROVIDER / AI_PROVIDER_ORDER env vars.
+ * Kept for backwards compatibility.
+ */
+async function generate(options) {
+  return tryProviders(getProviderOrder(), options);
+}
+
 module.exports = {
   generate,
+  generateFor,
   getProviderOrder,
+  getProviderOrderForTask,
 };

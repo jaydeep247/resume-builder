@@ -17,3 +17,14 @@ backend | 2026-06-11 19:27:50 [backend] error: listen EADDRINUSE: address alread
 2026-07-12 07:19:48 [backend] error: ATS upload check: AI returned non-JSON {"preview":"```json\n{\n  \"score\": 42,\n  \"grade\": \"Poor\",\n  \"percentile\": \"Bottom 35% of resumes\",\n  \"checks\": [\n    {\n      \"ok\": true,\n      \"label\": \"Standard section headings\",\n      \"note\": \"Sections like SKIL"}
 2026-07-12 07:19:48 [backend] error: ATS upload check returned invalid data — please try again.
 2026-07-12 07:19:48 [backend] error: POST /api/ai/ats-check/upload -> 502 (17508ms)
+2026-07-12 07:23:28 [backend] error: Monthly AI token limit reached (6,150/5,000). Upgrade your plan to continue.
+2026-07-12 15:24:09 [backend] error: Monthly AI token limit reached (6,004/5,000). Upgrade your plan to continue.
+2026-07-23 05:37:11 [backend] error: Unexpected end of JSON input {"preview":"{\"score\": 48, \"grade\": \"Poor\", \"percentile\": \"Bottom 1% of resumes\", \"checks\": [{\"ok\": true, \"label\": \"Standard section headings\", \"note\": \"Standard headings structure is present.\"}, {\"ok\": true, \"label\": \"Machine-readable fonts\", \"note\": \"Assumed machine-readable fonts (cannot verify from data).\"},"}
+2026-07-23 05:37:11 [backend] error: ATS check returned invalid data - please try again.
+2026-07-23 05:37:11 [backend] error: POST /api/ai/ats-check -> 502 (10567ms)
+2026-07-23 05:37:33 [backend] error: Unexpected end of JSON input {"preview":"{\n  \"score\": 78,\n  \"grade\": \"Good\",\n  \"percentile\": \"Top 30% of resumes\",\n  \"checks\": [\n    { \"ok\": true, \"label\": \"Standard section headings\", \"note\": \"All key sections are present and clearly labeled.\" },\n    { \"ok\": true, \"label\": \"Machine-readable fonts\", \""}
+2026-07-23 05:37:33 [backend] error: ATS upload check returned invalid data - please try again.
+2026-07-23 05:37:33 [backend] error: POST /api/ai/ats-check/upload -> 502 (12156ms)
+2026-07-23 07:29:56 [backend] error: Unexpected token } in JSON at position 761 {"preview":"```json\n{\n  \"score\": 58,\n  \"grade\": \"Needs Work\",\n  \"percentile\": \"Bottom 30% of resumes\",\n  \"checks\": [\n    { \"ok\": true, \"label\": \"Standard section headings\", \"note\": \"All standard sections are present and clearly named.\" },\n    { \"ok\": true, \"label\": \"Machine-readable fonts\", \"note\": \"Assumed sta"}
+2026-07-23 07:29:56 [backend] error: ATS check returned invalid data - please try again.
+2026-07-23 07:29:56 [backend] error: POST /api/ai/ats-check -> 502 (18904ms)

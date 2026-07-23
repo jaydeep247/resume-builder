@@ -56,7 +56,13 @@ const DEFAULT_SECTIONS = {
 };
 
 function normalizeSections(sections = {}) {
-  const source = sections instanceof Map ? Object.fromEntries(sections) : sections;
+  let source = sections instanceof Map ? Object.fromEntries(sections) : sections;
+  
+  // Unwrap if the client sent the data inside a `sections` property
+  if (source && typeof source.sections === 'object' && !Array.isArray(source.sections)) {
+    source = source.sections;
+  }
+
   const personalInfo = source.personalInfo || source.personal || {};
   const workExperience = source.workExperience || source.experience || [];
   const summary = typeof source.summary === 'string' ? source.summary : source.summary?.summary || '';
@@ -158,6 +164,27 @@ async function updateResumeById(id, sections) {
   return updateDraftByKey(id, sections);
 }
 
+async function deleteByKey(key) {
+  const result = await Resume.deleteOne({ key });
+  return result.deletedCount > 0;
+}
+
+async function duplicateDraft(key) {
+  const original = await Resume.findOne({ key });
+  if (!original) return null;
+
+  const newKey = `draft-${Date.now()}`;
+  const originalSections = original.sections instanceof Map
+    ? Object.fromEntries(original.sections)
+    : original.sections || {};
+
+  const duplicatedTitle = (originalSections.title || 'Untitled Resume') + ' (Copy)';
+  const newSections = normalizeSections({ ...originalSections, title: duplicatedTitle });
+
+  const copy = await Resume.create({ key: newKey, sections: newSections });
+  return serializeResume(copy);
+}
+
 module.exports = {
   DEFAULT_SECTIONS,
   normalizeSections,
@@ -172,5 +199,7 @@ module.exports = {
   getResumeById,
   updateDraftByKey,
   updateResumeById,
+  deleteByKey,
+  duplicateDraft,
   ensureDefaultResume,
 };
